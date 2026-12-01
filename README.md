@@ -16,3 +16,5 @@
 ##### [Luyện tập](https://giauvn.github.io/ontracnghiem/ctdl_dayso_dophuctapcuargiaithuat.html) 
 ### Các câu liên quan phương pháp băm. 
 ##### [Luyện tập](https://giauvn.github.io/ontracnghiem/ctdl_dayso_phuongphapbam.html) 
+### Các câu liên quan số thực và số nguyên a, b, c . 
+##### [Luyện tập](https://giauvn.github.io/ontracnghiem/a_chia_b_float_c.html)
