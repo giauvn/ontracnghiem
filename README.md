@@ -1,3 +1,3 @@
 ## Các câu hỏi Cơ sở dữ liệu SQL
-##### [Luyện tập](https://giauvn.github.io/ontracnghiem/index.html)
+##### [Luyện tập](https://giauvn.github.io/ontracnghiem/csdl.html)
 
