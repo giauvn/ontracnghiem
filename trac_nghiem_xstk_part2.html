@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập XSTK - Phần 2 (Câu 31 – 60)</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f8fafc 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .progress-wrap {
+      background: var(--card); border-radius: 16px; padding: 16px 20px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.9rem; color: var(--muted);
+    }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), #3b82f6);
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 28px 26px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .question-num {
+      display: inline-block; background: #dbeafe; color: var(--primary);
+      font-weight: 600; font-size: 0.85rem; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    .question-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border: 2px solid var(--border);
+      border-radius: 14px; cursor: pointer; transition: all 0.2s ease; background: #fff;
+    }
+    .option:hover:not(.disabled) { border-color: #93c5fd; background: #f0f9ff; }
+    .option.selected { border-color: var(--primary); background: #eff6ff; }
+    .option.correct { border-color: var(--success); background: var(--success-bg); }
+    .option.wrong { border-color: var(--error); background: var(--error-bg); }
+    .option.disabled { cursor: not-allowed; opacity: 0.7; }
+    .option input { margin-top: 3px; accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+    .option-label { flex: 1; font-size: 0.98rem; }
+    .option-key { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .feedback {
+      margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+      font-size: 0.95rem; display: none; animation: fadeIn 0.3s ease;
+    }
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.wrong { background: var(--error-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    button {
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .result-screen { text-align: center; padding: 20px 10px; }
+    .result-screen h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--primary); }
+    .score-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 24px auto; border: 6px solid var(--primary);
+    }
+    .score-circle .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .score-circle .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats { display: flex; justify-content: center; gap: 28px; margin: 20px 0 28px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+    .hidden { display: none !important; }
+    table.simple { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 0.95rem; }
+    table.simple th, table.simple td { border: 1px solid #94a3b8; padding: 6px 10px; text-align: center; }
+    table.simple th { background: #f1f5f9; font-weight: 600; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .card { padding: 20px 16px; }
+      header h1 { font-size: 1.35rem; }
+      .question-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Luyện tập Trắc nghiệm XSTK</h1>
+      <p>Phần 2 · Câu 31 – 60</p>
+    </header>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-info">
+        <span id="progressText">Câu 1 / 30</span>
+        <span id="attemptInfo">Lần thử: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="question-num" id="qNum">Câu hỏi 1</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn-primary" id="btnNext" disabled>Kiểm tra</button>
+      </div>
+    </div>
+
+    <div class="card result-screen hidden" id="resultScreen">
+      <h2>Hoàn thành!</h2>
+      <p style="color: var(--muted)">Bạn đã luyện xong tất cả câu hỏi phần 2.</p>
+      <div class="score-circle">
+        <div class="score" id="finalScore">0</div>
+        <div class="label">điểm</div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="statCorrect">0</div>
+          <div class="lbl">Câu đúng lần đầu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statTotal">30</div>
+          <div class="lbl">Tổng số câu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statAttempts">0</div>
+          <div class="lbl">Tổng lần thử</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnRestart" style="min-width: 180px;">Làm lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 31,
+        text: `Tung ngẫu nhiên một con súc sắc cân đối và đồng chất. Xác suất để súc sắc xuất hiện mặt có số chấm không lớn hơn 3 là:\\`,
+        options: [
+          "$\\dfrac{1}{2}$",
+          "$\\dfrac{2}{3}$",
+          "$\\dfrac{1}{6}$",
+          "$\\dfrac{5}{6}$"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 32,
+        text: `Một tổng đài điện thoại trung bình nhận được 15 cuộc gọi đến trong 1 phút. Giả sử số cuộc gọi có phân phối poison. Xác suất để tổng đài nhận được đúng 16 cuộc gọi trong 1 phút là:\\`,
+        options: [
+          "0,0960",
+          "0,0481",
+          "0,0624",
+          "0,0963"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 33,
+        text: `Xác suất thành công trong lập trình của một sinh viên IT là 70%. Một nhóm gồm 9 sinh viên IT cùng tiến hành lập trình độc lập với nhau. Xác suất để có đúng 6 sinh viên lập trình thành công là:\\`,
+        options: [
+          "0,0347",
+          "0,2668",
+          "0,0743",
+          "0,0374"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 34,
+        text: `Cho biến ngẫu nhiên X có phân phối chuẩn *X \\~ N*(160; 100). Tính *P(150* $\\leq$ *X* $\\leq$ *175)* = ?\\`,
+        options: [
+          "0,7745",
+          "0,4577",
+          "0,5747",
+          "0,5477"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 35,
+        text: `Một hộp đựng 10 máy tính gồm: 2 máy DELL, 3 máy ASUS và 5 máy HP. Chọn ngẫu nhiên từ hộp đó ra 4 máy tính. Xác suất chọn được 1 máy DELL, 1 máy ASUS và 2 máy HP là:\\`,
+        options: [
+          "$\\dfrac{5}{7}$",
+          "$\\dfrac{1}{15}$",
+          "$\\dfrac{2}{7}$",
+          "$\\dfrac{2}{15}$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 36,
+        text: `Một thùng đựng 20 laptop, trong đó có 6 laptop hiệu ASUS. Lấy ngẫu nhiên 5 laptop. Xác suất có ít nhất 1 laptop hiệu ASUS là:\\`,
+        options: [
+          "$\\dfrac{43}{111}$",
+          "$\\dfrac{6751}{7752}$",
+          "$\\dfrac{43}{333}$",
+          "$\\dfrac{3}{10}$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 37,
+        text: `Trọng lượng X(gr) một loại trái cây có phân phối chuẩn, với $\\mu$ = 500(gr) và $\\sigma$^2^ = 16(gr)^2^. Nếu trọng lượng trái cây thu hoạch được trên 505 gr là trái cây loại I. Tỷ lệ trái cây loại I là:\\`,
+        options: [
+          "0,0156",
+          "0,5016",
+          "0,5106",
+          "0,1056"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 38,
+        text: `Trong một thùng có 4 quả cầu xanh và 6 quả cầu đỏ như nhau về hình dạng và kích thước. Chọn ngẫu nhiên ra 3 quả cầu. Xác suất để có 2 quả cùng màu là:\\`,
+        options: [
+          "80%",
+          "60%",
+          "70%",
+          "50%"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 39,
+        text: `Diện tích lá của một loại cây là một biến ngẫu nhiên X (cm²) với hàm mật độ xác suất:<br>
+$f(x)=\\begin{cases} kx^{2}(x-2)^{2} & ;\\; x\\in[0;2]\\\\ 0 & ;\\; x\\notin[0;2]\\end{cases}$<br>
+Hằng số k là:`,
+        options: [
+          "$\\dfrac{15}{16}$",
+          "$\\dfrac{17}{16}$",
+          "$\\dfrac{11}{16}$",
+          "$\\dfrac{13}{16}$"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 40,
+        text: `Xác suất để mỗi sản phẩm sản xuất ra bị hỏng là 0,1. Xác suất để 5 sản phẩm lấy ra có không quá 2 sản phẩm bị hỏng là:\\`,
+        options: [
+          "0,91944",
+          "0,41499",
+          "0,99144",
+          "0,44199"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 41,
+        text: `Gieo đồng xu liên tiếp 5 lần. Xác suất để số lần đồng xu xuất hiện mặt sấp nhiều hơn số lần đồng xu xuất hiện mặt ngửa là:\\`,
+        options: [
+          "0,5",
+          "0,2",
+          "0,4",
+          "0,6"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 42,
+        text: `Cho biến ngẫu nhiên X có luật phân phối nhị thức X \\~ B(8 ; 0,4). Tính P(X ≥ 2)= ?\\`,
+        options: [
+          "0,6776",
+          "0,8667",
+          "0,7667",
+          "0,8936"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 43,
+        text: `Một xạ thủ bắn lần lượt 2 viên đạn vào mục tiêu. Xác suất viên đạn thứ nhất trúng mục tiêu là 0,8. Nếu viên thứ nhất trúng mục tiêu thì xác suất viên thứ hai trúng mục tiêu là 0,7 và nếu viên thứ nhất không trúng mục tiêu thì xác suất viên thứ hai trúng mục tiêu là 0,1. Xác suất để để có ít nhất 1 viên đạn trúng mục tiêu là:\\`,
+        options: [
+          "82%",
+          "26%",
+          "72%",
+          "18%"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 44,
+        text: `Hàng hóa được đóng thành kiện, mỗi kiện 10 sản phẩm, trong đó có 3 phế phẩm. Khách hàng chấp nhận kiện hàng hóa nếu lấy ngẫu nhiên ra 2 sản phẩm thì cả 2 sản phẩm đều tốt. Khách hàng kiểm tra 100 kiện hàng. Gọi X là số kiện hàng được khách hàng chấp nhận. Tính E(X)=?\\`,
+        options: [
+          "47",
+          "44",
+          "46",
+          "45"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 45,
+        text: `Một cầu thủ ném lần lượt 3 quả bóng vào rổ một cách độc lập với xác suất bóng vào rổ tương ứng là 0,7; 0,8; 0,9. Xác suất để có 2 quả bóng vào rổ là:\\`,
+        options: [
+          "0,3980",
+          "0,0056",
+          "0,0063",
+          "0,0072"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 46,
+        text: `Có hai hộp: Mỗi hộp đựng 10 sản phẩm, hộp thứ nhất có 3 sản phẩm đã sử dụng, hộp thứ hai có 2 sản phẩm đã sử dụng. Lấy ngẫu nhiên một hộp, rồi từ hộp đó lấy ra 2 sản phẩm. Xác suất 2 sản phẩm này là 2 sản phẩm đã sử dụng là:\\`,
+        options: [
+          "$\\dfrac{2}{45}$",
+          "$\\dfrac{37}{100}$",
+          "$\\dfrac{43}{45}$",
+          "$\\dfrac{1}{4}$"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 47,
+        text: `Các sản phẩm được sản xuất trong một dây chuyền. Để thực hiện kiểm tra chất lượng, mỗi giờ người ta rút ngẫu nhiên không hoàn lại 10 sản phẩm từ một hộp có 25 sản phẩm. Quá trình sản xuất được báo cáo là đạt yêu cầu nếu có không quá một sản phẩm là phế phẩm. Nếu tất cả các hộp được kiểm tra đều chứa chính xác hai phế phẩm. Xác suất quá trình sản xuất được báo cáo đạt yêu cầu ít nhất 7 lần trong một ngày làm việc 8 giờ là:\\`,
+        options: [
+          "0,7256",
+          "0,2576",
+          "0,6572",
+          "0,5672"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 48,
+        text: `Có 2 hộp: Hộp I có 3 bi đỏ và 7 bi trắng; Hộp II có 6 bi đỏ và 4 bi trắng. Lấy ngẫu nhiên mỗi hộp 1 bi. Xác suất lấy được 2 bi cùng màu là:\\`,
+        options: [
+          "12%",
+          "46%",
+          "42%",
+          "54%"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 49,
+        text: `Trong một trò chơi, bạn được bắn 2 viên đạn, nếu bắn trúng mỗi viên bạn sẽ được 20 đồng, nhưng nếu bắn không trúng mỗi viên bạn phải mất 10 đồng. Giả sử xác suất bắn trúng mỗi viên đạn của bạn là 40%. Số tiền trung bình bạn có được qua trò chơi là:\\`,
+        options: [
+          "3 đồng",
+          "4 đồng",
+          "5 đồng",
+          "2 đồng"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 50,
+        text: `Biết xác suất thí sinh thứ nhất thi đỗ kỳ thi tuyển sinh là 0,85, xác suất thí sinh thứ hai thi đỗ kỳ thi tuyển sinh là 0,7 và xác suất cả hai thi đỗ là 0,6. Xác suất để có ít nhất một trong hai thí sinh đó thi đỗ là:\\`,
+        options: [
+          "0,29",
+          "0,59",
+          "0,95",
+          "0,92"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 51,
+        text: `Sản phẩm được đóng thành hộp. Mỗi hộp có 10 sản phẩm, trong đó có 7 sản phẩm loại A. Người mua hàng quy định cách kiểm tra như sau: Từ hộp lấy ngẫu nhiên 3 sản phẩm nếu thấy cả 3 sản phẩm đều loại A thì nhận hộp đó. Nếu ngược lại thì loại hộp. Giả sử kiểm tra 100 hộp. Xác suất để có 25 hộp được nhận là:\\`,
+        options: [
+          "0,3100",
+          "0,0968",
+          "0,0595",
+          "0,4400"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 52,
+        text: `Một trung tâm bưu điện nhận được trung bình 3 cuộc điện thoại trong mỗi phút. Tính xác suất để trung tâm này nhận được 3 cuộc gọi trong 1 phút. Biết rằng số cuộc gọi trong một phút có phân phối Poisson.\\`,
+        options: [
+          "0,224",
+          "0,422",
+          "0,242",
+          "0,442"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 53,
+        text: `Cho biến ngẫu nhiên liên tục X có hàm mật độ xác suất:<br>
+$f(x)=\\begin{cases} 3x^{2} & ;\\; x\\in[0;1]\\\\ 0 & ;\\; x\\notin[0;1]\\end{cases}$<br>
+Tính $Var(X)=$?`,
+        options: [
+          "0,8357",
+          "0,0375",
+          "0,7585",
+          "0,0573"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 54,
+        text: `Theo thống kê trung bình cứ 1000 người đi xe máy thì có 25 người bị tai nạn được chi trả bảo hiểm trong 1 năm. Một công ty bán bảo hiểm cho 20000 người trong 1 năm với giá 98 ngàn đồng và mức chi trả khi bị tai nạn là 3 triệu đồng. Trong 1 năm số tiền chênh lệch trung bình (số tiền bán bảo hiểm trừ số chi trả cho khách hàng) là:\\`,
+        options: [
+          "460 triệu đồng",
+          "450 triệu đồng",
+          "445 triệu đồng",
+          "455 triệu đồng"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 55,
+        text: `Cho X và Y là các biến ngẫu nhiên độc lập; X có luật phân phối nhị thức X \\~ B(8; 0,25); Y có luật phân phối chuẩn Y \\~ N(6; 0,52). Giá trị kỳ vọng của biến ngẫu nhiên Z = 2X + 3Y -- 5 là:\\`,
+        options: [
+          "22",
+          "17",
+          "12",
+          "6"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 56,
+        text: `Hàng hóa được đóng thành kiện, mỗi kiện 10 sản phẩm, trong đó có 3 phế phẩm. Khách hàng chấp nhận kiện hàng hóa nếu lấy ngẫu nhiên ra 2 sản phẩm thì cả 2 sản phẩm đều tốt. Khách hàng kiểm tra 100 kiện hàng. Gọi X là số kiện hàng được khách hàng chấp nhận. Tính Var(X)=?\\`,
+        options: [
+          "53",
+          "100",
+          "47",
+          "25"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 57,
+        text: `Tuổi thọ của một loại sản phẩm là một đại lượng ngẫu nhiên có phân phối chuẩn với trung bình 2000 giờ và phương sai 400 giờ2. Thời gian qui định sản phẩm được nhận bảo hành miễn phí là trong vòng 1950 giờ sử dụng. Tỷ lệ xác suất sản phẩm phải bảo hành là:\\`,
+        options: [
+          "0,62%",
+          "0,26%",
+          "0,72%",
+          "0,81%"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 58,
+        text: `Giả sử tỷ lệ sinh con trai và con gái là 0,5. Một gia đình có 4 người con. Xác suất 4 người con là 4 con trai là:\\`,
+        options: [
+          "0,6205",
+          "0,0625",
+          "0,0562",
+          "0,0265"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 59,
+        text: `Trọng lượng của một loại sản phẩm do một nhà máy sản xuất là đại lượng ngẫu nhiên phân phối theo quy luật chuẩn với kỳ vọng là 250 gr và phương sai là 25. Sản phẩm là loại I nếu trọng lượng của nó từ 245 gr trở lên. Xác suất sản phẩm loại I của nhà máy này là:\\`,
+        options: [
+          "0,4138",
+          "0,8413",
+          "0,8134",
+          "0,4813"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 60,
+        text: `Cho X và Y là các biến ngẫu nhiên độc lập; X có luật phân phối chuẩn X\\~N(8; 0,52); Y có luật phân phối nhị thức Y\\~B(10; 0,5). Giá trị phương sai của biến ngẫu nhiên Z = 2X + 2Y + 2 là:\\`,
+        options: [
+          "11",
+          "12",
+          "13",
+          "14"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      }
+    ];
+
+    let currentIndex = 0;
+    let selectedAnswer = null;
+    let isChecked = false;
+    let totalAttempts = 0;
+    let correctFirstTry = 0;
+    let firstTry = true;
+    const keys = ["a", "b", "c", "d"];
+
+    const qNum = document.getElementById("qNum");
+    const qText = document.getElementById("qText");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const btnNext = document.getElementById("btnNext");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const attemptInfo = document.getElementById("attemptInfo");
+    const quizCard = document.getElementById("quizCard");
+    const resultScreen = document.getElementById("resultScreen");
+    const progressWrap = document.getElementById("progressWrap");
+
+    function typeset() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([qText, optionsEl]).catch(() => {});
+      }
+    }
+
+    function loadQuestion() {
+      const q = questions[currentIndex];
+      selectedAnswer = null;
+      isChecked = false;
+      firstTry = true;
+
+      qNum.textContent = `Câu hỏi ${q.id}`;
+      qText.innerHTML = q.text;
+
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.dataset.key = keys[i];
+        div.innerHTML = `
+          <input type="radio" name="answer" id="opt${i}" value="${keys[i]}" />
+          <label class="option-label" for="opt${i}">
+            <span class="option-key">${keys[i].toUpperCase()}.</span> ${opt}
+          </label>
+        `;
+        div.addEventListener("click", () => selectOption(div, keys[i]));
+        optionsEl.appendChild(div);
+      });
+
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      btnNext.textContent = "Kiểm tra";
+      btnNext.disabled = true;
+
+      const pct = (currentIndex / questions.length) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      typeset();
+    }
+
+    function selectOption(el, key) {
+      if (isChecked && key !== questions[currentIndex].answer) return;
+      document.querySelectorAll(".option").forEach(o => {
+        if (!o.classList.contains("correct")) o.classList.remove("selected", "wrong");
+      });
+      el.classList.add("selected");
+      selectedAnswer = key;
+      document.getElementById(el.querySelector("input").id).checked = true;
+      btnNext.disabled = false;
+    }
+
+    function checkAnswer() {
+      const q = questions[currentIndex];
+      totalAttempts++;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      if (selectedAnswer === q.answer) {
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          o.classList.add("disabled");
+          if (o.dataset.key === q.answer) {
+            o.classList.remove("selected", "wrong");
+            o.classList.add("correct");
+          }
+        });
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = firstTry
+          ? "✅ Chính xác! Bạn đã chọn đúng ngay lần đầu."
+          : "✅ Đúng rồi! Tiếp tục nhé.";
+        if (firstTry) correctFirstTry++;
+        btnNext.textContent = currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →";
+        btnNext.disabled = false;
+        btnNext.onclick = nextQuestion;
+      } else {
+        firstTry = false;
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          if (o.dataset.key === selectedAnswer) {
+            o.classList.remove("selected");
+            o.classList.add("wrong");
+          }
+        });
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `❌ Sai rồi! Gợi ý: ${q.hint}<br><strong>Hãy chọn lại đáp án đúng để tiếp tục.</strong>`;
+        btnNext.textContent = "Chọn lại";
+        btnNext.disabled = true;
+        setTimeout(() => {
+          isChecked = false;
+          document.querySelectorAll(".option").forEach(o => {
+            if (!o.classList.contains("correct")) o.classList.remove("disabled", "wrong");
+          });
+        }, 600);
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResult();
+      } else {
+        btnNext.onclick = checkAnswer;
+        loadQuestion();
+      }
+    }
+
+    function showResult() {
+      quizCard.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const score = Math.round((correctFirstTry / questions.length) * 100);
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = correctFirstTry;
+      document.getElementById("statTotal").textContent = questions.length;
+      document.getElementById("statAttempts").textContent = totalAttempts;
+    }
+
+    function restart() {
+      currentIndex = 0;
+      totalAttempts = 0;
+      correctFirstTry = 0;
+      resultScreen.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      progressWrap.classList.remove("hidden");
+      btnNext.onclick = checkAnswer;
+      loadQuestion();
+    }
+
+    btnNext.onclick = checkAnswer;
+    document.getElementById("btnRestart").onclick = restart;
+    loadQuestion();
+  </script>
+</body>
+</html>

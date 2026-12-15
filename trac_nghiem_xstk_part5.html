@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập XSTK - Phần 5 (Câu 121 – 150)</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f8fafc 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .progress-wrap {
+      background: var(--card); border-radius: 16px; padding: 16px 20px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.9rem; color: var(--muted);
+    }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), #3b82f6);
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 28px 26px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .question-num {
+      display: inline-block; background: #dbeafe; color: var(--primary);
+      font-weight: 600; font-size: 0.85rem; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    .question-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border: 2px solid var(--border);
+      border-radius: 14px; cursor: pointer; transition: all 0.2s ease; background: #fff;
+    }
+    .option:hover:not(.disabled) { border-color: #93c5fd; background: #f0f9ff; }
+    .option.selected { border-color: var(--primary); background: #eff6ff; }
+    .option.correct { border-color: var(--success); background: var(--success-bg); }
+    .option.wrong { border-color: var(--error); background: var(--error-bg); }
+    .option.disabled { cursor: not-allowed; opacity: 0.7; }
+    .option input { margin-top: 3px; accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+    .option-label { flex: 1; font-size: 0.98rem; }
+    .option-key { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .feedback {
+      margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+      font-size: 0.95rem; display: none; animation: fadeIn 0.3s ease;
+    }
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.wrong { background: var(--error-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    button {
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .result-screen { text-align: center; padding: 20px 10px; }
+    .result-screen h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--primary); }
+    .score-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 24px auto; border: 6px solid var(--primary);
+    }
+    .score-circle .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .score-circle .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats { display: flex; justify-content: center; gap: 28px; margin: 20px 0 28px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+    .hidden { display: none !important; }
+    table.simple { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 0.95rem; }
+    table.simple th, table.simple td { border: 1px solid #94a3b8; padding: 6px 10px; text-align: center; }
+    table.simple th { background: #f1f5f9; font-weight: 600; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .card { padding: 20px 16px; }
+      header h1 { font-size: 1.35rem; }
+      .question-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Luyện tập Trắc nghiệm XSTK</h1>
+      <p>Phần 5 · Câu 121 – 150</p>
+    </header>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-info">
+        <span id="progressText">Câu 1 / 30</span>
+        <span id="attemptInfo">Lần thử: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="question-num" id="qNum">Câu hỏi 1</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn-primary" id="btnNext" disabled>Kiểm tra</button>
+      </div>
+    </div>
+
+    <div class="card result-screen hidden" id="resultScreen">
+      <h2>Hoàn thành!</h2>
+      <p style="color: var(--muted)">Bạn đã luyện xong tất cả câu hỏi phần 5.</p>
+      <div class="score-circle">
+        <div class="score" id="finalScore">0</div>
+        <div class="label">điểm</div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="statCorrect">0</div>
+          <div class="lbl">Câu đúng lần đầu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statTotal">30</div>
+          <div class="lbl">Tổng số câu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statAttempts">0</div>
+          <div class="lbl">Tổng lần thử</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnRestart" style="min-width: 180px;">Làm lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 121,
+        text: `Khảo sát tiêu chí nhà vệ sinh hợp quy cách ở các vùng nông thôn. Điều tra ngẫu nhiên 180 hộ gia đình, có 124 hộ gia đình có nhà vệ sinh hợp quy cách. Với mức ý nghĩa 5%, có chấp nhận khẳng định tỷ lệ hộ gia đình có nhà vệ sinh hợp quy cách chiếm bằng 70%? Giá trị kiểm định là bao nhiêu?\\`,
+        options: [
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là - 0,325",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là 0,325",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là - 0,325",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là 0,325"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 122,
+        text: `Kiểm tra chất lượng sản phẩm của cùng một loại do hai nhà máy A và B sản xuất ra kết quả như sau: ------------------------------------------------------------------------ Nhà máy Số sản phẩm kiểm tra Số phế phẩm --------------- ---------------------------------- --------------------- A 1800 54 B 1200 30 ------------------------------------------------------------------------ Với mức ý nghĩa 5% có thể cho rằng hai máy có độ chính xác như nhau không? Giá trị kiểm định là bao nhiêu?\\`,
+        options: [
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là 0,813",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là 0,813",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là - 0,813",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là - 0,813"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 123,
+        text: `Để đánh giá kết quả học tập môn Văn của hai trường THPT A và B khối lớp 11, người ta lấy ra hai mẫu đại diện từ kết quả thi kiểm tra chất lượng do Tỉnh tổ chức, ta có số liệu sau:\\ Trường A: n~A~ = 80; x̄ = 6,5; s~X~ = 1\\ Trường B: n~B~ = 100; ȳ = 7,0; s~Y~ = 1,2 Với mức ý nghĩa α = 0,05 có thể kết luận trường B có kết quả thi môn Văn tốt hơn trường A hay không? Giá trị kiểm định là bao nhiêu?\\`,
+        options: [
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là - 3,049",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là - 3,049",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là 3,049",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là 3,049"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 124,
+        text: `Số liệu thống kê về doanh số bán hàng của 1 siêu thị trong một số ngày cho ở bảng sau: ------------------------------------------------------------------------------ X 24 30 36 42 48 54 60 65 70 ------ ------- ------- ------- ------- ------- ------- ------- ------- ------- n 5 12 25 35 35 15 12 10 6 ------------------------------------------------------------------------------ Trước đây doanh số bán hàng trung bình của siêu thị là 35 triệu đ/ngày. Số liệu ở bảng trên được thu thập sau khi siêu thị áp dụng 1 phương thức bán hàng mới. Với mức ý nghĩa 5% hãy cho nhận xét về phương thức bán hàng mới này. Giá trị kiểm định là bao nhiêu?\\`,
+        options: [
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là - 12,307",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là - 12,307",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là 12,307",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là 12,307"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 125,
+        text: `Trọng lượng sản phẩm do hai nhà máy sản xuất là biến ngẫu nhiên có luật phân phối chuẩn và có cùng độ lệch tiêu chuẩn là 1kg. Với mức ý nghĩa 0,05 có thể xem trọng lượng trung bình của sản phẩm do hai nhà máy sản xuất ra là như nhau hay không? Nếu cân thử 25 sản phẩm của nhà máy A ta tính được x̄ = 50kg, cân 20 sản phẩm của nhà máy B thì tính được ȳ = 50,6. Giá trị kiểm định là bao nhiêu?\\`,
+        options: [
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là 2",
+          "Bác bỏ giả thuyết H0; giá trị kiểm định là - 2",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là 2",
+          "Chấp nhận giả thuyết H0; giá trị kiểm định là - 2"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 126,
+        text: `Cho các giá trị của X, Y như sau: -------------------------------------------------------------------------- X 3 5 7 9 11 15 20 25 30 40 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 20 25 30 33 50 55 60 80 100 150 -------------------------------------------------------------------------- Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = - 0,984",
+          "r = 0,894",
+          "r = - 0,894",
+          "r = 0,984"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 127,
+        text: `Để nghiên cứu mối quan hệ giữa số người tiêm chích ma túy (X) với số người nhiễm HIV (Y), giả sử người ta thống kê ở 10 địa phương trọng điểm trong cả nước có các số liệu sau (không phải là số liệu điều tra thực): -------------------------------------------------------------------------- X 100 150 200 250 250 300 300 300 300 350 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 60 90 120 150 150 150 180 180 180 180 -------------------------------------------------------------------------- Tính hệ số tương quan tuyến tính mẫu r giữa X và Y.\\`,
+        options: [
+          "r = 0,966",
+          "r = - 0,999",
+          "r = - 0,966",
+          "r = 0,999"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 128,
+        text: `Số liệu về tỷ lệ lạm phát (X - %) và lãi suất (Y - %) trong một năm của các quốc gia sau: ------------------------------------------------------------------------- X 7 11 20 10 16 14 ------- ---------- ---------- ---------- ---------- ---------- ---------- Y 3 8 17 8 12 12 ------------------------------------------------------------------------- Tính hệ số tương quan tuyến tính mẫu r giữa X và Y.\\`,
+        options: [
+          "r = - 0,892",
+          "r = 0,892",
+          "r = 0,982",
+          "r = - 0,982"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 129,
+        text: `Để nghiên cứu mối quan hệ giữa số người tiêm chích ma túy (X) với số người nhiễm HIV (Y), giả sử người ta thống kê ở 10 địa phương trọng điểm trong cả nước có các số liệu sau (không phải là số liệu điều tra thực): -------------------------------------------------------------------------- X 100 150 200 250 250 300 300 300 300 350 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 60 90 120 150 150 150 180 180 180 180 -------------------------------------------------------------------------- Xác định hàm hồi quy tuyến tính mẫu của số người nhiễm HIV theo số người tiêm chích ma túy.\\`,
+        options: [
+          "$ȳ~x~ = - 0,52 - 14,45x$",
+          "$ȳ~x~ = - 14,45 + 0,52x$",
+          "$ȳ~x~ = 14,45 + 0,52x$",
+          "$ȳ~x~ = 0,52 - 14,45x$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 130,
+        text: `Quan sát thu nhập (X-USD/tuần) và chi tiêu (Y-USD/tuần) của 10 hộ gia đình, thu được số liệu sau: -------------------------------------------------------------------------- X 31 50 47 45 39 50 35 40 45 50 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 29 42 38 30 29 41 23 36 42 48 -------------------------------------------------------------------------- Tính hệ số tương quan tuyến tính mẫu r giữa X và Y.\\`,
+        options: [
+          "r = 0,92",
+          "r = 0,82",
+          "r = 0,62",
+          "r = 0,72"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 131,
+        text: `Cho hai biến ngẫu nhiên X và Y có số liệu thống kê là: n = 12; $\\\\\\sum_{i=1}^{n}x_{i}$=406; $\\\\\\sum_{i=1}^{n}y_{i} = 410$ *;*$\\\\sum_{i=1}^{n}\\1^{2} = 14194}$*; ;*$\\\\sum_{i=1}^{n}\\1^{2} = 14614}$ $\\\\sum_{i=1}^{n}\\1y_{i} = 14208}$\\ Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = 0,693",
+          "r = 0,963",
+          "r = 0,639",
+          "r = 0,936"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 132,
+        text: `Cho hai biến ngẫu nhiên X và Y có số liệu thống kê là: n = 10; $\\\\sum_{i=1}^{n}\\1 = 498}$ ; $\\\\sum_{i=1}^{n}\\1 = 1777}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 24888}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 316541}$; $\\\\sum_{i=1}^{n}\\1y_{i} = 88747}$\\ Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = 0,973",
+          "r = 0,873",
+          "r = - 0,973",
+          "r = 0,773"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 133,
+        text: `Khảo sát sản lượng tiêu thụ hàng hoá (Y : sản phẩm) và mức giá (X : USD), ta có số liệu như sau: ------------------------------------------------------------------------- X 2 2,2 2,4 2,6 2,8 3 ------- ---------- ---------- ---------- ---------- ---------- ---------- Y 252 244 241 234 230 223 ------------------------------------------------------------------------- Tính hệ số tương quan tuyến tính mẫu r giữa X và Y.\\`,
+        options: [
+          "r = - 0,995",
+          "r = 0,995",
+          "r = - 0,959",
+          "r = 0,959"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 134,
+        text: `Cho các giá trị của X, Y như sau: ----------------------------------------------------------------------------- X 1 3 4 6 8 9 11 14 ----- -------- -------- -------- -------- -------- -------- -------- -------- Y 1 2 4 4 5 7 8 9 ----------------------------------------------------------------------------- Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = - 0,977",
+          "r = 0,779",
+          "r = - 0,779",
+          "r = 0,977"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 135,
+        text: `Thống kê số người tham gia đi du lịch, nghỉ mát của một cơ quan ta có các số liệu sau (X là mức thu nhập thêm/tháng, (đơn vị tính triệu đồng), Y là tỷ lệ người tham gia (%)). ------------------------------------------------------------------------ X 0,35 0,65 0,95 1,25 1,55 1,85 ------ ---------- ---------- ---------- ---------- ---------- ---------- Y 5 15 25 45 55 65 ------------------------------------------------------------------------ Tính hệ số tương quan tuyến tính mẫu r giữa X và Y.\\`,
+        options: [
+          "r = - 0,884",
+          "r = - 0,994",
+          "r = 0,884",
+          "r = 0,994"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 136,
+        text: `Một công ty tiến hành phân tích hiệu quả quảng cáo của mình, tiến hành thu thập số liệu về số tiền chi cho quảng cáo (X: triệu đồng) và tổng doanh thu (Y: tỷ đồng) trong thời gian 5 tháng được kết quả như sau: ------------------------------------------------------------------------ X 5 8 10 15 22 ------- ------------ ------------ ------------ ------------ ------------ Y 6 15 20 30 39 ------------------------------------------------------------------------ Tìm phương trình hồi quy tuyến tính mẫu của tổng doanh thu theo số tiền chi cho quảng cáo.\\`,
+        options: [
+          "$ȳ~x~ = - 0,79 - 1,9x$",
+          "$ȳ~x~ = 0,79 - 1,9x$",
+          "$ȳ~x~ = - 0,79 + 1,9x$",
+          "$ȳ~x~ = 0,79 + 1,9x$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 137,
+        text: `Cho hai biến ngẫu nhiên X và Y có số liệu thống kê là: n = 8; $\\\\sum_{i=1}^{n}\\1 = 37}$ ; $\\\\sum_{i=1}^{n}\\1 = 43}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 207}$ ; $\\\\sum_{i=1}^{n}\\1^{2} =}263$ ; $\\\\sum_{i=1}^{n}\\1y_{i} = 231}$\\ Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = - 0,59",
+          "r = 0,95",
+          "r = 0,59",
+          "r = - 0,95"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 138,
+        text: `Cho hai biến ngẫu nhiên X và Y có số liệu thống kê là: n = 8; $\\\\sum_{i=1}^{n}\\1 = 44}$ ; $\\\\sum_{i=1}^{n}\\1 = 88}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 284}$ ; $\\\\sum_{i=1}^{n}\\1^{2} =}1142$ ; $\\\\sum_{i=1}^{n}\\1y_{i} = 568}$\\ Hệ số tương quan tuyến tính r giữa X và Y là:\\`,
+        options: [
+          "r = 0,839",
+          "r = - 0,983",
+          "r = 0,983",
+          "r = - 0,839"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 139,
+        text: ` Quan sát thu nhập (X-USD/tuần) và chi tiêu (Y-USD/tuần) của 10 hộ gia đình, thu được số liệu sau: -------------------------------------------------------------------------- X 31 50 47 45 39 50 35 40 45 50 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 29 42 38 30 29 41 23 36 42 48 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 140,
+        text: ` Cho các giá trị của X, Y như sau: -------------------------------------------------------------------------- X 26 28 24 30 60 30 32 42 43 49 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 5 6 5 6 10 5 7 8 9 10 -------------------------------------------------------------`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 141,
+        text: ` Quan sát 10 gia đình ở một vùng có nghề phụ thủ công theo hai tiêu thức: Số trẻ em dưới 16 tuổi, nhưng lớn hơn 7 tuổi (X) và thu nhập thêm bằng nghề phụ (Y, đơn vị tính nghìn đồng) người ta thu được các số liệu sau: -------------------------------------------------------------------------- X 3 5 2 4 4 4 6 1 3 3 ---- ------ ------ ------ -----`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 142,
+        text: ` Thống kê số người tham gia đi du lịch, nghỉ mát của một cơ quan ta có các số liệu sau (X là mức thu nhập thêm/tháng, (đơn vị tính triệu đồng), Y là tỷ lệ người tham gia (%)). ------------------------------------------------------------------------ X 0,35 0,65 0,95 1,25 1,55 1,85 ------ ---------- ---------- ---------- ---------- ---------- ---------- Y `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 143,
+        text: ` Một công ty tiến hành phân tích hiệu quả quảng cáo của mình, tiến hành thu thập số liệu về số tiền chi cho quảng cáo (X: triệu đồng) và tổng doanh thu (Y: tỷ đồng) trong thời gian 5 tháng được kết quả như sau: ------------------------------------------------------------------------ X 5 8 10 15 22 ------- ------------ ------------ ------------`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 144,
+        text: `Quan sát về chi tiêu (Y) và thu nhập (X) của một số nhân viên của công ty: n = 10; $\\\\sum_{i=1}^{n}\\1 = 1700}$ ; $\\\\sum_{i=1}^{n}\\1 = 1110}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 322000}$; $\\\\sum_{i=1}^{n}\\1y_{i} = 205500}$\\ Hàm hồi quy tuyến tính mẫu của Y theo X là:\\`,
+        options: [
+          "$ȳ~x~ = \\dfrac{28}{55} - \\dfrac{269}{11} x$",
+          "$ȳ~x~ = \\dfrac{269}{11} + \\dfrac{28}{55} x$",
+          "$ȳ~x~ = \\dfrac{28}{55} + \\dfrac{269}{11} x$",
+          "$ȳ~x~ = \\dfrac{269}{11} - \\dfrac{28}{55} x$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 145,
+        text: ` Khảo sát sản lượng tiêu thụ hàng hoá (Y : sản phẩm) và mức giá (X : USD), ta có số liệu như sau: ------------------------------------------------------------------------ X 2 2,2 2,4 2,6 2,8 3 ------ ---------- ---------- ---------- ---------- ---------- ---------- Y 252 244 241 234 230 223 --------------`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 146,
+        text: `Cho hai biến ngẫu nhiên X và Y có số liệu thống kê là: n = 8; $\\\\sum_{i=1}^{n}\\1 = 40}$ ; $\\\\sum_{i=1}^{n}\\1 = 88}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 295}$; $\\\\sum_{i=1}^{n}\\1y_{i} = 550}$\\ Hàm hồi quy tuyến tính mẫu của Y theo X là:\\`,
+        options: [
+          "$ȳ~x~ = - \\dfrac{99}{19} + \\dfrac{22}{19} x$",
+          "$ȳ~x~ = \\dfrac{99}{19} - \\dfrac{22}{19} x$",
+          "$ȳ~x~ = - \\dfrac{99}{19} - \\dfrac{22}{19} x$",
+          "$ȳ~x~ = \\dfrac{99}{19} + \\dfrac{22}{19} x$"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 147,
+        text: ` Thống kê số người tham gia đi du lịch, nghỉ mát của một cơ quan ta có các số liệu sau (X là mức thu nhập thêm/tháng, (đơn vị tính triệu đồng), Y là tỷ lệ người tham gia (%)). ------------------------------------------------------------------------ X 0,35 0,65 0,95 1,25 1,55 1,85 ------ ---------- ---------- ---------- ---------- ---------- ---------- Y `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 148,
+        text: ` Khảo sát sản lượng tiêu thụ hàng hoá (Y : sản phẩm) và mức giá (X : USD), ta có số liệu như sau: ------------------------------------------------------------------------ X 2 2,2 2,4 2,6 2,8 3 ------ ---------- ---------- ---------- ---------- ---------- ---------- Y 252 244 241 234 230 223 --------------`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 149,
+        text: ` Quan sát 10 gia đình ở một vùng có nghề phụ thủ công theo hai tiêu thức: Số trẻ em dưới 16 tuổi, nhưng lớn hơn 7 tuổi (X) và thu nhập thêm bằng nghề phụ (Y, đơn vị tính nghìn đồng) người ta thu được các số liệu sau: -------------------------------------------------------------------------- X 3 5 2 4 4 4 6 1 3 3 ---- ------ ------ ------ -----`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 150,
+        text: `Số liệu thống kê của hai biến ngẫu nhiên X và Y là: n = 10; ∑xᵢ = 140; ∑yᵢ = 390; ∑xᵢ² = 2200; ∑xᵢyᵢ = 6100\\ Hãy tính giá trị trung bình của biến ngẫu nhiên Y khi biến ngẫu nhiên X là 15.\\`,
+        options: [
+          "41,76",
+          "41,67",
+          "67,41",
+          "67,14"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      }
+    ];
+
+    let currentIndex = 0;
+    let selectedAnswer = null;
+    let isChecked = false;
+    let totalAttempts = 0;
+    let correctFirstTry = 0;
+    let firstTry = true;
+    const keys = ["a", "b", "c", "d"];
+
+    const qNum = document.getElementById("qNum");
+    const qText = document.getElementById("qText");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const btnNext = document.getElementById("btnNext");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const attemptInfo = document.getElementById("attemptInfo");
+    const quizCard = document.getElementById("quizCard");
+    const resultScreen = document.getElementById("resultScreen");
+    const progressWrap = document.getElementById("progressWrap");
+
+    function typeset() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([qText, optionsEl]).catch(() => {});
+      }
+    }
+
+    function loadQuestion() {
+      const q = questions[currentIndex];
+      selectedAnswer = null;
+      isChecked = false;
+      firstTry = true;
+
+      qNum.textContent = `Câu hỏi ${q.id}`;
+      qText.innerHTML = q.text;
+
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.dataset.key = keys[i];
+        div.innerHTML = `
+          <input type="radio" name="answer" id="opt${i}" value="${keys[i]}" />
+          <label class="option-label" for="opt${i}">
+            <span class="option-key">${keys[i].toUpperCase()}.</span> ${opt}
+          </label>
+        `;
+        div.addEventListener("click", () => selectOption(div, keys[i]));
+        optionsEl.appendChild(div);
+      });
+
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      btnNext.textContent = "Kiểm tra";
+      btnNext.disabled = true;
+
+      const pct = (currentIndex / questions.length) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      typeset();
+    }
+
+    function selectOption(el, key) {
+      if (isChecked && key !== questions[currentIndex].answer) return;
+      document.querySelectorAll(".option").forEach(o => {
+        if (!o.classList.contains("correct")) o.classList.remove("selected", "wrong");
+      });
+      el.classList.add("selected");
+      selectedAnswer = key;
+      document.getElementById(el.querySelector("input").id).checked = true;
+      btnNext.disabled = false;
+    }
+
+    function checkAnswer() {
+      const q = questions[currentIndex];
+      totalAttempts++;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      if (selectedAnswer === q.answer) {
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          o.classList.add("disabled");
+          if (o.dataset.key === q.answer) {
+            o.classList.remove("selected", "wrong");
+            o.classList.add("correct");
+          }
+        });
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = firstTry
+          ? "✅ Chính xác! Bạn đã chọn đúng ngay lần đầu."
+          : "✅ Đúng rồi! Tiếp tục nhé.";
+        if (firstTry) correctFirstTry++;
+        btnNext.textContent = currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →";
+        btnNext.disabled = false;
+        btnNext.onclick = nextQuestion;
+      } else {
+        firstTry = false;
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          if (o.dataset.key === selectedAnswer) {
+            o.classList.remove("selected");
+            o.classList.add("wrong");
+          }
+        });
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `❌ Sai rồi! Gợi ý: ${q.hint}<br><strong>Hãy chọn lại đáp án đúng để tiếp tục.</strong>`;
+        btnNext.textContent = "Chọn lại";
+        btnNext.disabled = true;
+        setTimeout(() => {
+          isChecked = false;
+          document.querySelectorAll(".option").forEach(o => {
+            if (!o.classList.contains("correct")) o.classList.remove("disabled", "wrong");
+          });
+        }, 600);
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResult();
+      } else {
+        btnNext.onclick = checkAnswer;
+        loadQuestion();
+      }
+    }
+
+    function showResult() {
+      quizCard.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const score = Math.round((correctFirstTry / questions.length) * 100);
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = correctFirstTry;
+      document.getElementById("statTotal").textContent = questions.length;
+      document.getElementById("statAttempts").textContent = totalAttempts;
+    }
+
+    function restart() {
+      currentIndex = 0;
+      totalAttempts = 0;
+      correctFirstTry = 0;
+      resultScreen.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      progressWrap.classList.remove("hidden");
+      btnNext.onclick = checkAnswer;
+      loadQuestion();
+    }
+
+    btnNext.onclick = checkAnswer;
+    document.getElementById("btnRestart").onclick = restart;
+    loadQuestion();
+  </script>
+</body>
+</html>

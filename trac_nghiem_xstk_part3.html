@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập XSTK - Phần 3 (Câu 61 – 90)</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f8fafc 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .progress-wrap {
+      background: var(--card); border-radius: 16px; padding: 16px 20px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.9rem; color: var(--muted);
+    }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), #3b82f6);
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 28px 26px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .question-num {
+      display: inline-block; background: #dbeafe; color: var(--primary);
+      font-weight: 600; font-size: 0.85rem; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    .question-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border: 2px solid var(--border);
+      border-radius: 14px; cursor: pointer; transition: all 0.2s ease; background: #fff;
+    }
+    .option:hover:not(.disabled) { border-color: #93c5fd; background: #f0f9ff; }
+    .option.selected { border-color: var(--primary); background: #eff6ff; }
+    .option.correct { border-color: var(--success); background: var(--success-bg); }
+    .option.wrong { border-color: var(--error); background: var(--error-bg); }
+    .option.disabled { cursor: not-allowed; opacity: 0.7; }
+    .option input { margin-top: 3px; accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+    .option-label { flex: 1; font-size: 0.98rem; }
+    .option-key { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .feedback {
+      margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+      font-size: 0.95rem; display: none; animation: fadeIn 0.3s ease;
+    }
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.wrong { background: var(--error-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    button {
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .result-screen { text-align: center; padding: 20px 10px; }
+    .result-screen h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--primary); }
+    .score-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 24px auto; border: 6px solid var(--primary);
+    }
+    .score-circle .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .score-circle .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats { display: flex; justify-content: center; gap: 28px; margin: 20px 0 28px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+    .hidden { display: none !important; }
+    table.simple { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 0.95rem; }
+    table.simple th, table.simple td { border: 1px solid #94a3b8; padding: 6px 10px; text-align: center; }
+    table.simple th { background: #f1f5f9; font-weight: 600; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .card { padding: 20px 16px; }
+      header h1 { font-size: 1.35rem; }
+      .question-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Luyện tập Trắc nghiệm XSTK</h1>
+      <p>Phần 3 · Câu 61 – 90</p>
+    </header>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-info">
+        <span id="progressText">Câu 1 / 30</span>
+        <span id="attemptInfo">Lần thử: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="question-num" id="qNum">Câu hỏi 1</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn-primary" id="btnNext" disabled>Kiểm tra</button>
+      </div>
+    </div>
+
+    <div class="card result-screen hidden" id="resultScreen">
+      <h2>Hoàn thành!</h2>
+      <p style="color: var(--muted)">Bạn đã luyện xong tất cả câu hỏi phần 3.</p>
+      <div class="score-circle">
+        <div class="score" id="finalScore">0</div>
+        <div class="label">điểm</div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="statCorrect">0</div>
+          <div class="lbl">Câu đúng lần đầu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statTotal">30</div>
+          <div class="lbl">Tổng số câu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statAttempts">0</div>
+          <div class="lbl">Tổng lần thử</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnRestart" style="min-width: 180px;">Làm lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 61,
+        text: `Quan sát ngẫu nhiên 200 viên thuốc, thấy có 18 viên thuốc bị hư. Khoảng ước lượng tỷ lệ viên thuốc bị hư với độ tin cậy 0,95 là:\\`,
+        options: [
+          "(0,0503; 0,9127)",
+          "(0,0305; 0,1297)",
+          "(0,0305; 0,9127)",
+          "(0,0503; 0,1297)"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 62,
+        text: `Kiểm tra 200 sản phẩm của một xí nghiệp, người ta phát hiện có 60 sản phẩm xấu. Nếu dùng mẫu này để ước lượng tỷ lệ các sản phẩm xấu với độ tin cậy 90% thì độ chính xác của ước lượng là:\\`,
+        options: [
+          "0,0672",
+          "0,0533",
+          "0,0432",
+          "0,0774"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 63,
+        text: `Giả sử tuổi thọ của thiết bị điện tử do nhà máy I sản xuất có độ lệch chuẩn điều chỉnh là 30 giờ. Với độ tin cậy 95%, cần kiểm tra ngẫu nhiên ít nhất bao nhiêu thiết bị điện tử do nhà máy I sản xuất để bán kính ước lượng tuổi thọ trung bình của loại thiết bị không vượt quá 5 giờ?\\`,
+        options: [
+          "131",
+          "138",
+          "137",
+          "135"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 64,
+        text: `Trong một đợt bầu cử, người ta phỏng vấn ngẫu nhiên 1600 cử tri thấy có 960 người chọn ứng cử viên I. Với độ tin cậy 99%, khoảng ước lượng tỉ lệ cử tri chọn ứng cử viên I là:\\`,
+        options: [
+          "(0,5685; 0,9325)",
+          "(0,5685; 0,6315)",
+          "(0,5685; 0,8325)",
+          "(0,5685; 0,7325)"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 65,
+        text: `Cho mẫu: -------------------------------------------------------------------------- x 1,8 3,2 5,7 8,5 11,3 ------- ------------ ------------ ------------ ------------ -------------- n 4 2 8 10 19 -------------------------------------------------------------------------- Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 9,67; s = 4,52$",
+          "$x̄ = 7,82; s = 5,96$",
+          "$x̄ = 6,43; s = 7,41$",
+          "$x̄ = 8,35; s = 3,26$"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 66,
+        text: `Khảo sát ngẫu nhiên điểm thi môn toán của 100 sinh viên, ta có điểm trung bình là 5,120; độ lệch chuẩn điều chỉnh là 0,260. Khoảng ước lượng điểm trung bình môn toán của sinh viên với độ tin cậy 95% là:\\`,
+        options: [
+          "(4,07; 5,17) điểm",
+          "(4,57; 4,71) điểm",
+          "(4,07; 6,17) điểm",
+          "(5,07; 5,17) điểm"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 67,
+        text: `Cho mẫu: ------------------------------------------------------------------------- x 35 45 55 65 75 85 ------- ---------- ---------- ---------- ---------- ---------- ---------- n 14 30 45 20 25 26 ------------------------------------------------------------------------- Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 60,625; s = 15,649$",
+          "$x̄ = 61,625; s = 15,599$",
+          "$x̄ = 59,625; s = 15,650$",
+          "$x̄ = 58,125; s = 15,756$"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 68,
+        text: `Cho mẫu: 79,8; 86,3; 86,5; 92,3; 76,5; 87,5; 82,5; 90,0. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 85; s = 5,261$",
+          "$x̄ = 85,175; s = 5,261$",
+          "$x̄ = 85; s = 4,922$",
+          "$x̄ = 86,175; s = 4,922$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 69,
+        text: `Lô trái cây của một chủ hàng được đựng trong các sọt, mỗi sọt 100 trái. Người ta tiến hành kiểm tra 50 sọt thấy có 450 trái không đạt tiêu chuẩn. Muốn ước lượng tỷ lệ trái không đạt tiêu chuẩn với độ tin cậy 99% và độ chính xác 1% thì cần kiểm tra bao nhiêu sọt?\\`,
+        options: [
+          "54",
+          "55",
+          "45",
+          "75"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 70,
+        text: `Cho mẫu: 34; 46; 30; 24; 40; 44; 46; 56; 28; 34; 56; 64. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 41; s = 11,5334$",
+          "$x̄ = 41,8333; s = 12,4596$",
+          "$x̄ = 42,8333; s = 11,9292$",
+          "$x̄ = 42; s = 12,3003$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 71,
+        text: `Hệ thống bán vé máy bay online của công ty hàng không AP vừa được cải tiến quy trình và được theo dõi để ghi nhận tình trạng huỷ vé sau khi đã đặt chỗ. Khảo sát ngẫu nhiên một số ngày và nhận thấy trong 169 lần đặt vé thì có 15 lần huỷ vé. Nếu muốn ước lượng tỷ lệ huỷ vé có độ tin cậy 99% và độ chính xác 4%, thì cần khảo sát bao nhiêu lần đặt vé?\\`,
+        options: [
+          "235",
+          "425",
+          "335",
+          "125"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 72,
+        text: `Cho mẫu: 0,8; 1,3; 1,2; 0,9; 1,3; 0,7; 0,9; 0,8. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 1; s = 0,242$",
+          "$x̄ = 0,9875; s = 0,242$",
+          "$x̄ = 1; s = 0,226$",
+          "$x̄ = 0,9875; s = 0,226$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 73,
+        text: `Để đánh giá chất lượng sản phẩm của một nhà máy, người ta kiểm tra ngẫu nhiên 600 sản phẩm của nhà máy này sau ca sản xuất, thấy có 50 phế phẩm. Với độ tin cậy 95%, khoảng ước lượng tỷ lệ phế phẩm của nhà máy là:\\`,
+        options: [
+          "(0,0437; 0,1976)",
+          "(0,0612; 0,1054)",
+          "(0,0562; 0,1254)",
+          "(0,0185; 0,1562)"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 74,
+        text: `Phân tích Vitamin của 17 mẫu, ta được x̄ = 200mg. Biết rằng lượng Vitamin có phân phối chuẩn với σ = 3,98mg. Ước lượng Vitamin trung bình với độ tin cậy 95%.\\`,
+        options: [
+          "(150,074; 190,284)",
+          "(168,051; 221,824)",
+          "(148,051; 211,181)",
+          "(198,108; 201,892)"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 75,
+        text: `Cho mẫu: ------------------------------------------------------------------------ x 125 130 135 140 145 ------- ------------ ------------ ------------ ------------ ------------ n 5 15 55 20 5 ------------------------------------------------------------------------ Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 135,250; s = 4,345$",
+          "$x̄ = 135,250; s = 4,323$",
+          "$x̄ = 136,225; s = 4,345$",
+          "$x̄ = 136,725; s = 4,323$"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 76,
+        text: `Đo đường kính của 25 trục máy do một máy tiện tự động sản xuất ra, ta có phương sai của mẫu là (1,115)2 mm2. Giả sử đường kính của các trục máy là biến ngẫu nhiên có phân phối chuẩn. Khoảng ước lượng phương sai đường kính của trục máy với độ tin cậy 95% là:\\`,
+        options: [
+          "(0,578; 1,406) mm2",
+          "(0,758; 1,406) mm2",
+          "(0,578; 2,406) mm2",
+          "(0,758; 2,406) mm2"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 77,
+        text: `Số liệu thống kê về doanh số bán (X) của một siêu thị trong một số ngày (n) cho ở bảng sau: ------------------------------------------------------------------------------ X 24 30 36 42 48 54 60 65 70 ------ ------- ------- ------- ------- ------- ------- ------- ------- ------- n 5 12 25 35 24 15 12 10 6 ------------------------------------------------------------------------------ Với độ tin cậy 95%. Ước lượng doanh số bán trung bình trong một ngày của siêu thị này là:\\`,
+        options: [
+          "(21,032; 30,659) triệu đ/ngày",
+          "(25,528; 44,502) triệu đ/ngày",
+          "(43,963; 47,731) triệu đ/ngày",
+          "(45,643; 49,79) triệu đ/ngày"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 78,
+        text: `Đem cân một số trái cây vừa thu hoạch, ta có kết quả sau: -------------------------------------------------------------------------- X 200-210 210-220 220-230 230-240 240-250 ---- ------------- ------------- ------------- ------------- ------------- n 12 17 20 18 15 -------------------------------------------------------------------------- Nếu muốn sai số ước lượng không quá 2 gr, với độ tin cậy 99% thì số trái cây quan sát ít nhất là:\\`,
+        options: [
+          "279 trái",
+          "289 trái",
+          "269 trái",
+          "292 trái"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 79,
+        text: `Cho mẫu: 19; 32; 36; 51; 68; 73; 77; 82; 98; 112. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 72,6; s = 43,1$",
+          "$x̄ = 64;8; s = 29,9$",
+          "$x̄ = 69,3; s = 35,1$",
+          "$x̄ = 58,4; s = 34,5$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 80,
+        text: `Cho mẫu: ------------------------------------------------------------------------- x 2,5 2,8 3,1 3,4 3,7 -------- ------------ ------------ ------------ ------------ ------------ n 2 4 10 7 2 ------------------------------------------------------------------------- Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 1,225; s = 0,020$",
+          "$x̄ = 2,125; s = 0,016$",
+          "$x̄ = 4,316; s = 0,310$",
+          "$x̄ = 3,136; s = 0,316$"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 81,
+        text: `Khảo sát chiều cao của 75 trẻ em 10 tuổi ở một vùng nông thôn và tính được chiều cao trung bình của một trẻ em là 137,833cm và độ lệch chuẩn điều chỉnh 5,022cm. Với độ tin cậy 95%, khoảng ước lượng chiều cao trung bình của trẻ em 10 tuổi ở vùng nông thôn này là:\\`,
+        options: [
+          "(133,6964; 137,9695)",
+          "(132,6964; 134,9695)",
+          "(136,6964; 138,9696)",
+          "(132,6964; 134,9695)"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 82,
+        text: `Cho mẫu: 12,4; 15,5; 23,9; 35,8; 39,2; 43,1; 52,7; 62,8; 68,5. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 92,6593; s = 163,0458$",
+          "$x̄ = 39,3222; s = 19,8064$",
+          "$x̄ = 58,8432; s = 15,0514$",
+          "$x̄ = 64,2898; s = 144,0164$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 83,
+        text: `Ta muốn ước lượng tỷ lệ viên thuốc bị sứt mẻ là 0,5 trong một lô thuốc lớn. Nếu muốn sai số ước lượng không quá 0,01 với độ tin cậy 0,95 thì số viên thuốc phải quan sát ít nhất là:\\`,
+        options: [
+          "9406 viên",
+          "9640 viên",
+          "9604 viên",
+          "9064 viên"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 84,
+        text: `Cho mẫu: ----------------------------------------------------------------------- x 25-30 30-35 35-40 40-45 45-50 ------ ------------ ------------ ------------ ------------ ------------ n 15 17 40 18 10 ----------------------------------------------------------------------- Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 27,05; s = 4,82$",
+          "$x̄ = 17,05; s = 5,82$",
+          "$x̄ = 47,05; s = 5,52$",
+          "$x̄ = 37,05; s = 5,82$"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 85,
+        text: `Người ta đo ion Na^+^ trên một số người và ghi nhận được kết quả như sau (mEq/lít): 129 ; 132 ; 140 ; 141 ; 138 ; 143 ; 133 ; 137 ; 140 ; 143 ; 138 ; 140. Tìm sai số ước lượng ion Na^+^ trung bình của dân số ở độ tin cậy 95%.\\`,
+        options: [
+          "2,800",
+          "28",
+          "22",
+          "2,200"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 86,
+        text: `Kiểm tra ngẫu nhiên 400 sản phẩm do nhà máy sản xuất thấy có 160 sản phẩm loại 1. Ước lượng tỷ lệ sản phẩm loại 1 với độ tin cậy 95% là:\\`,
+        options: [
+          "(0,142; 0,521)",
+          "(0,574; 0,783)",
+          "(0,352; 0,448)",
+          "(0,231; 0,632)"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 87,
+        text: `Khảo sát về trọng lượng (X) của một loại trái cây (n), người ta thu được bảng số liệu sau: ---------------------------------------------------------------------------- x 250-350 350-400 400-450 450-500 500-550 550-600 ---- ----------- ----------- ----------- ----------- ----------- ----------- n 30 52 128 104 60 26 ---------------------------------------------------------------------------- Với độ tin cậy 95%. Ước lượng trung bình của loại trái cây này là:\\`,
+        options: [
+          "(440,1977; 453,5523) g",
+          "(475,3; 499,7) g",
+          "(467,2; 477,1) g",
+          "(432,2342; 451,6786) g"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 88,
+        text: `Cho mẫu: -------------------------------------------------------------------------- x 5 8 20 34 37 ---------- ---------- ---------- ------------- ------------- ------------- n 1 5 5 3 2 -------------------------------------------------------------------------- Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là:\\`,
+        options: [
+          "$x̄ = 16,0525; s = 14,5431$",
+          "$x̄ = 15,0241; s = 12,3121$",
+          "$x̄ = 20,0625; s = 11,8629$",
+          "$x̄ = 16,0564; s = 4,3456$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 89,
+        text: `Tuổi thọ của một loại bóng đèn theo phân phối chuẩn có độ lệch chuẩn 100 giờ. Chọn ngẫu nhiên 100 bóng để thử nghiệm, thấy mỗi bóng tuổi thọ trung bình là 1000 giờ. Ước lượng tuổi thọ trung bình của 1 bóng đèn với độ tin cậy 95% là:\\`,
+        options: [
+          "(784,3; 1326,3) giờ",
+          "(875,9; 1236,9) giờ",
+          "(780,2; 1021,5) giờ",
+          "(980,4; 1019,6) giờ"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 90,
+        text: `Một loại thuốc mới đem điều trị cho 50 người bị bệnh, kết quả có 40 người khỏi bệnh. Nếu muốn sai số ước lượng không quá 0,02 với độ tin cậy 0,95 thì số trường hợp phải quan sát ít nhất là:\\`,
+        options: [
+          "1753 trường hợp",
+          "1537 trường hợp",
+          "1357 trường hợp",
+          "1573 trường hợp"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      }
+    ];
+
+    let currentIndex = 0;
+    let selectedAnswer = null;
+    let isChecked = false;
+    let totalAttempts = 0;
+    let correctFirstTry = 0;
+    let firstTry = true;
+    const keys = ["a", "b", "c", "d"];
+
+    const qNum = document.getElementById("qNum");
+    const qText = document.getElementById("qText");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const btnNext = document.getElementById("btnNext");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const attemptInfo = document.getElementById("attemptInfo");
+    const quizCard = document.getElementById("quizCard");
+    const resultScreen = document.getElementById("resultScreen");
+    const progressWrap = document.getElementById("progressWrap");
+
+    function typeset() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([qText, optionsEl]).catch(() => {});
+      }
+    }
+
+    function loadQuestion() {
+      const q = questions[currentIndex];
+      selectedAnswer = null;
+      isChecked = false;
+      firstTry = true;
+
+      qNum.textContent = `Câu hỏi ${q.id}`;
+      qText.innerHTML = q.text;
+
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.dataset.key = keys[i];
+        div.innerHTML = `
+          <input type="radio" name="answer" id="opt${i}" value="${keys[i]}" />
+          <label class="option-label" for="opt${i}">
+            <span class="option-key">${keys[i].toUpperCase()}.</span> ${opt}
+          </label>
+        `;
+        div.addEventListener("click", () => selectOption(div, keys[i]));
+        optionsEl.appendChild(div);
+      });
+
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      btnNext.textContent = "Kiểm tra";
+      btnNext.disabled = true;
+
+      const pct = (currentIndex / questions.length) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      typeset();
+    }
+
+    function selectOption(el, key) {
+      if (isChecked && key !== questions[currentIndex].answer) return;
+      document.querySelectorAll(".option").forEach(o => {
+        if (!o.classList.contains("correct")) o.classList.remove("selected", "wrong");
+      });
+      el.classList.add("selected");
+      selectedAnswer = key;
+      document.getElementById(el.querySelector("input").id).checked = true;
+      btnNext.disabled = false;
+    }
+
+    function checkAnswer() {
+      const q = questions[currentIndex];
+      totalAttempts++;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      if (selectedAnswer === q.answer) {
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          o.classList.add("disabled");
+          if (o.dataset.key === q.answer) {
+            o.classList.remove("selected", "wrong");
+            o.classList.add("correct");
+          }
+        });
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = firstTry
+          ? "✅ Chính xác! Bạn đã chọn đúng ngay lần đầu."
+          : "✅ Đúng rồi! Tiếp tục nhé.";
+        if (firstTry) correctFirstTry++;
+        btnNext.textContent = currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →";
+        btnNext.disabled = false;
+        btnNext.onclick = nextQuestion;
+      } else {
+        firstTry = false;
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          if (o.dataset.key === selectedAnswer) {
+            o.classList.remove("selected");
+            o.classList.add("wrong");
+          }
+        });
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `❌ Sai rồi! Gợi ý: ${q.hint}<br><strong>Hãy chọn lại đáp án đúng để tiếp tục.</strong>`;
+        btnNext.textContent = "Chọn lại";
+        btnNext.disabled = true;
+        setTimeout(() => {
+          isChecked = false;
+          document.querySelectorAll(".option").forEach(o => {
+            if (!o.classList.contains("correct")) o.classList.remove("disabled", "wrong");
+          });
+        }, 600);
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResult();
+      } else {
+        btnNext.onclick = checkAnswer;
+        loadQuestion();
+      }
+    }
+
+    function showResult() {
+      quizCard.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const score = Math.round((correctFirstTry / questions.length) * 100);
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = correctFirstTry;
+      document.getElementById("statTotal").textContent = questions.length;
+      document.getElementById("statAttempts").textContent = totalAttempts;
+    }
+
+    function restart() {
+      currentIndex = 0;
+      totalAttempts = 0;
+      correctFirstTry = 0;
+      resultScreen.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      progressWrap.classList.remove("hidden");
+      btnNext.onclick = checkAnswer;
+      loadQuestion();
+    }
+
+    btnNext.onclick = checkAnswer;
+    document.getElementById("btnRestart").onclick = restart;
+    loadQuestion();
+  </script>
+</body>
+</html>

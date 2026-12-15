@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luyện tập XSTK - Phần 6 (Câu 151 – 182)</title>
+  <script>
+    MathJax = {
+      tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" async></script>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --error: #dc2626;
+      --error-bg: #fee2e2;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgb(0 0 0 / 0.08), 0 4px 10px -4px rgb(0 0 0 / 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 50%, #f8fafc 100%);
+      min-height: 100vh;
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px;
+    }
+    .container { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 28px; }
+    header h1 { font-size: 1.65rem; font-weight: 700; color: var(--primary); margin-bottom: 6px; }
+    header p { color: var(--muted); font-size: 0.95rem; }
+    .progress-wrap {
+      background: var(--card); border-radius: 16px; padding: 16px 20px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .progress-info {
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 10px; font-size: 0.9rem; color: var(--muted);
+    }
+    .progress-bar { height: 10px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill {
+      height: 100%; background: linear-gradient(90deg, var(--primary), #3b82f6);
+      border-radius: 999px; transition: width 0.4s ease;
+    }
+    .card {
+      background: var(--card); border-radius: 20px; padding: 28px 26px;
+      box-shadow: var(--shadow); margin-bottom: 20px;
+    }
+    .question-num {
+      display: inline-block; background: #dbeafe; color: var(--primary);
+      font-weight: 600; font-size: 0.85rem; padding: 4px 12px;
+      border-radius: 999px; margin-bottom: 14px;
+    }
+    .question-text { font-size: 1.05rem; font-weight: 500; margin-bottom: 18px; }
+    .options { display: flex; flex-direction: column; gap: 12px; }
+    .option {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 14px 16px; border: 2px solid var(--border);
+      border-radius: 14px; cursor: pointer; transition: all 0.2s ease; background: #fff;
+    }
+    .option:hover:not(.disabled) { border-color: #93c5fd; background: #f0f9ff; }
+    .option.selected { border-color: var(--primary); background: #eff6ff; }
+    .option.correct { border-color: var(--success); background: var(--success-bg); }
+    .option.wrong { border-color: var(--error); background: var(--error-bg); }
+    .option.disabled { cursor: not-allowed; opacity: 0.7; }
+    .option input { margin-top: 3px; accent-color: var(--primary); width: 18px; height: 18px; flex-shrink: 0; }
+    .option-label { flex: 1; font-size: 0.98rem; }
+    .option-key { font-weight: 700; color: var(--primary); margin-right: 6px; }
+    .feedback {
+      margin-top: 20px; padding: 14px 16px; border-radius: 12px;
+      font-size: 0.95rem; display: none; animation: fadeIn 0.3s ease;
+    }
+    .feedback.show { display: block; }
+    .feedback.correct { background: var(--success-bg); color: #166534; border: 1px solid #86efac; }
+    .feedback.wrong { background: var(--error-bg); color: #991b1b; border: 1px solid #fca5a5; }
+    .actions { display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px; }
+    button {
+      border: none; border-radius: 12px; padding: 12px 24px;
+      font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-primary:hover:not(:disabled) { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { background: #94a3b8; cursor: not-allowed; transform: none; }
+    .result-screen { text-align: center; padding: 20px 10px; }
+    .result-screen h2 { font-size: 1.6rem; margin-bottom: 12px; color: var(--primary); }
+    .score-circle {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      margin: 24px auto; border: 6px solid var(--primary);
+    }
+    .score-circle .score { font-size: 2.4rem; font-weight: 800; color: var(--primary); line-height: 1; }
+    .score-circle .label { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+    .stats { display: flex; justify-content: center; gap: 28px; margin: 20px 0 28px; flex-wrap: wrap; }
+    .stat { text-align: center; }
+    .stat .num { font-size: 1.5rem; font-weight: 700; color: var(--text); }
+    .stat .lbl { font-size: 0.85rem; color: var(--muted); }
+    .hidden { display: none !important; }
+    table.simple { border-collapse: collapse; margin: 12px 0; width: 100%; font-size: 0.95rem; }
+    table.simple th, table.simple td { border: 1px solid #94a3b8; padding: 6px 10px; text-align: center; }
+    table.simple th { background: #f1f5f9; font-weight: 600; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (max-width: 520px) {
+      body { padding: 12px; }
+      .card { padding: 20px 16px; }
+      header h1 { font-size: 1.35rem; }
+      .question-text { font-size: 1rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Luyện tập Trắc nghiệm XSTK</h1>
+      <p>Phần 6 · Câu 151 – 182</p>
+    </header>
+
+    <div class="progress-wrap" id="progressWrap">
+      <div class="progress-info">
+        <span id="progressText">Câu 1 / 32</span>
+        <span id="attemptInfo">Lần thử: 0</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="card" id="quizCard">
+      <div class="question-num" id="qNum">Câu hỏi 1</div>
+      <div class="question-text" id="qText"></div>
+      <div class="options" id="options"></div>
+      <div class="feedback" id="feedback"></div>
+      <div class="actions">
+        <button class="btn-primary" id="btnNext" disabled>Kiểm tra</button>
+      </div>
+    </div>
+
+    <div class="card result-screen hidden" id="resultScreen">
+      <h2>Hoàn thành!</h2>
+      <p style="color: var(--muted)">Bạn đã luyện xong tất cả câu hỏi phần 6.</p>
+      <div class="score-circle">
+        <div class="score" id="finalScore">0</div>
+        <div class="label">điểm</div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <div class="num" id="statCorrect">0</div>
+          <div class="lbl">Câu đúng lần đầu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statTotal">32</div>
+          <div class="lbl">Tổng số câu</div>
+        </div>
+        <div class="stat">
+          <div class="num" id="statAttempts">0</div>
+          <div class="lbl">Tổng lần thử</div>
+        </div>
+      </div>
+      <button class="btn-primary" id="btnRestart" style="min-width: 180px;">Làm lại từ đầu</button>
+    </div>
+  </div>
+
+  <script>
+    const questions = [
+      {
+        id: 151,
+        text: `Số liệu thống kê của hai biến ngẫu nhiên X và Y là: $n=10$; $\\sum_{i=1}^{n}x_i=140$; $\\sum_{i=1}^{n}y_i=390$; $\\sum_{i=1}^{n}x_i^{2}=2200$; $\\sum_{i=1}^{n}x_i y_i=6100$.<br>
+Hàm hồi quy tuyến tính mẫu của Y theo X là:`,
+        options: [
+          "$\\bar{y}_x = -\\dfrac{5}{3} - \\dfrac{8}{3}x$",
+          "$\\bar{y}_x = \\dfrac{5}{3} + \\dfrac{8}{3}x$",
+          "$\\bar{y}_x = \\dfrac{5}{3} - \\dfrac{8}{3}x$",
+          "$\\bar{y}_x = -\\dfrac{5}{3} + \\dfrac{8}{3}x$"
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 152,
+        text: `Quan sát về doanh số bán (Y) và chi phí quảng cáo (X) của một số công ty có số liệu thống kê là: n = 10; $\\\\sum_{i=1}^{n}\\1 = 498}$ ; $\\\\sum_{i=1}^{n}\\1 = 1777}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 24888}$ ; $\\\\sum_{i=1}^{n}\\1y_{i} = 88747}$\\ Hàm hồi quy tuyến tính mẫu của Y theo X là:\\`,
+        options: [
+          "$\\bar{y}_x$ = \\dfrac{631}{219} + \\dfrac{4995}{146} x",
+          "$\\bar{y}_x$ = \\dfrac{4995}{146} - \\dfrac{631}{219} x",
+          "$\\bar{y}_x$ = \\dfrac{4995}{146} + \\dfrac{631}{219} x",
+          "$\\bar{y}_x$ = \\dfrac{631}{219} - \\dfrac{4995}{146} x"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 153,
+        text: `Giả sử số liệu thống kê về chi tiêu của một loại hàng (Y: triệu đồng/tháng) và thu nhập của các cá nhân (X: triệu đồng/tháng) như sau:<br>
+<table class="simple"><tr><th>X</th><td>1</td><td>1,5</td><td>2</td><td>2,5</td><td>4</td></tr>
+<tr><th>Y</th><td>0,1</td><td>0,15</td><td>0,18</td><td>0,2</td><td>0,25</td></tr></table>
+Hãy dự báo chi tiêu trung bình cho loại hàng trên khi thu nhập của các cá nhân là 5 triệu đồng/tháng.`,
+        options: [
+          "0,52",
+          "0,62",
+          "0,42",
+          "0,32"
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 154,
+        text: ` Một công ty tiến hành phân tích hiệu quả quảng cáo của mình, tiến hành thu thập số liệu về số tiền chi cho quảng cáo (X: triệu đồng) và tổng doanh thu (Y: tỷ đồng) trong thời gian 5 tháng được kết quả như sau: ------------------------------------------------------------------------ X 5 8 10 15 22 ------- ------------ ------------ ------------`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 155,
+        text: ` Quan sát thu nhập (X-USD/tuần) và chi tiêu (Y-USD/tuần) của 10 hộ gia đình, thu được số liệu sau: -------------------------------------------------------------------------- X 31 50 47 45 39 50 35 40 45 50 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 29 42 38 30 29 41 23 36 42 48 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 156,
+        text: `Số liệu thống kê về tỷ lệ ngân sách chi cho giáo dục (X) và tỷ lệ tăng thu nhập quốc dân (Y) của 1 số nước được tổng hợp như sau: n = 10; $\\\\sum_{i=1}^{n}\\1 = 118}$ ; $\\\\sum_{i=1}^{n}\\1 = 65}$ ; $\\\\sum_{i=1}^{n}\\1^{2} = 1440}$; $\\\\sum_{i=1}^{n}\\1y_{i} = 799}$\\ Hàm hồi quy tuyến tính mẫu của Y theo X là:\\`,
+        options: [
+          "$\\bar{y}_x$ = - \\dfrac{341}{238} + \\dfrac{80}{119} x",
+          "$\\bar{y}_x$ = - \\dfrac{80}{119} + \\dfrac{341}{238} x",
+          "$\\bar{y}_x$ = \\dfrac{80}{119} - \\dfrac{341}{238} x",
+          "$\\bar{y}_x$ = \\dfrac{341}{238} - \\dfrac{80}{119} x"
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 157,
+        text: ` Số liệu về điểm trung bình học kỳ (Y) và thời gian tự học (X: giờ/tuần) của một số sinh viên sau: -------------------------------------------------------------------------- X 11 11 15 11 6 12 11 12 10 15 ---- ------ ------ ------ ------ ------ ------ ------ ------ ------ ------ Y 6,8 6,8 7,7 6,8 5,3 7,1 6,8 7,1 6,5 8,0`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 158,
+        text: ` Theo thống kê trung bình cứ 1000 người đi xe máy thì có 25 người bị tai nạn được chi trả bảo hiểm trong 1 năm. Một công ty bán bảo hiểm cho 20000 người trong 1 năm với giá 98 ngàn đồng và mức chi trả khi bị tai nạn là 3 triệu đồng. Trong 1 năm số tiền chênh lệch trung bình (số tiền bán bảo hiểm trừ số chi trả cho khách hàng) là: a\\. 455 triệu đồng b. 450 triệu đồng c. 460 triệu đồng d. 445 triệu`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 159,
+        text: ` Trong hộp có 20 lá thăm, trong đó có 2 lá ghi "Chúc mừng bạn đã trúng thưởng Tivi". Bạn được chọn lên rút lần lượt 2 lá thăm. Xác suất để cả 2 lá thăm đều trúng thưởng là: a\\. 0,0035 b. 0,53 c. 0,35 d. 0,0053 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 160,
+        text: ` Hàng hóa được đóng thành kiện, mỗi kiện 10 sản phẩm, trong đó có 3 phế phẩm. Khách hàng chấp nhận kiện hàng hóa nếu lấy ngẫu nhiên ra 2 sản phẩm thì cả 2 sản phẩm đều tốt. Khách hàng kiểm tra 100 kiện hàng. Gọi X là số kiện hàng được khách hàng chấp nhận. Tính E(X)=? a\\. 44 b. 47 c. 45 d. 46 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 161,
+        text: ` Cho biến ngẫu nhiên X có phân phối poison X \\~ P(4). Tính P(X = 5) = ? a\\. 0,6315 b. 0,1563 c. 0,5613 d. 0,3561 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 162,
+        text: ` Một công ty bảo hiểm chia khách hàng của mình làm 3 loại: ít rủi ro, rủi ro trung bình, rủi ro cao. Kinh nghiệm cho thấy tỷ lệ khách hàng gặp rủi ro trong một năm tương ứng với các loại trên là: 0,05; 0,08; 0,12 và có 60% khách hàng thuộc loại ít rủi ro; 30% khách hàng thuộc loại rủi ro trung bình và 10% khách hàng thuộc loại rủi ro cao. Xác suất để khách hàng gặp rủi ro sau một năm của công ty n`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 163,
+        text: ` Cho mẫu: --------------------------------------------------------------------------- X 25-30 30-35 35-40 40-45 45-50 ----- ------------- ------------- ------------- ------------- ------------- n 15 17 40 18 10 --------------------------------------------------------------------------- Giá trị trung bì`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 164,
+        text: `Một trung tâm bưu điện nhận được trung bình 3 cuộc điện thoại trong mỗi phút. Tính xác suất để trung tâm này nhận được 3 cuộc gọi trong 1 phút. Biết rằng số cuộc gọi trong một phút có phân phối Poisson.\\`,
+        options: [
+          "0,242 b. 0,224 c. 0,442 d. 0,422",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 165,
+        text: ` Hàng hóa được đóng thành kiện, mỗi kiện 10 sản phẩm, trong đó có 3 phế phẩm. Khách hàng chấp nhận kiện hàng hóa nếu lấy ngẫu nhiên ra 2 sản phẩm thì cả 2 sản phẩm đều tốt. Khách hàng kiểm tra 100 kiện hàng. Gọi X là số kiện hàng được khách hàng chấp nhận. Tính Var(X)=? > a\\. 53 b. 100 c. 47 d. 25 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 166,
+        text: `Hộp I có 3 bi đỏ và 7 bi trắng; Hộp II có 6 bi đỏ và 4 bi trắng. Lấy ngẫu nhiên mỗi hộp 1 bi. Xác suất được 2 bi khác màu là:`,
+        options: [
+          "54% b. 46% c. 42% d. 12%",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 167,
+        text: ` Cho mẫu: 102,5; 112,6; 134,6; 135,3; 154,2; 167,4; 169,8. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là: > a\\. x̄ = 176,5454; s = 154,4128 b. x̄ = 154,2678; s = 145,3874 > > c\\. x̄ = 157,2532; s = 172,4527 d. x̄ = 139,4857; s = 25,9707 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 168,
+        text: `Cho mẫu: 19; 32; 36; 51; 68; 73; 77; 82; 98; 112. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là: a\\. x̄ = 72,6; s = 43,1 b. x̄ = 69,3; s = 35,1 c. x̄ = 64,8; s = 29,9`,
+        options: [
+          "",
+          "",
+          "",
+          "$x̄ = 58,4; s = 34,5$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 12,
+        text: `Cho mẫu: 11; 33; 39; 41; 58; 63; 67; 76; 81; 92. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là: a\\. x̄ = 71,2; s = 76,3 b. x̄ = 57,4; s = 82,6 c. x̄ = 56,1; s = 24,9`,
+        options: [
+          "",
+          "",
+          "",
+          "$x̄ = 54,2; s = 65,3$"
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 169,
+        text: `Một hộp chứa 3 bi trắng, 7 bi đỏ và 15 bi xanh. Một hộp khác chứa 10 bi trắng, 6 bi đỏ và 9 bi xanh. Lấy ngẫu nhiên mỗi hộp 1 bi. Xác suất để 2 bi lấy ra cùng màu là:`,
+        options: [
+          "$\frac{\mathbf{207}}{\mathbf{625}}$ b. $\frac{307}{625}$ c. $\frac{107}{625}$ d. $\frac{407}{625}$",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 170,
+        text: ` Sản phẩm được đóng thành hộp. Mỗi hộp có 10 sản phẩm, trong đó có 7 sản phẩm loại A. Người mua hàng quy định cách kiểm tra như sau: Từ hộp lấy ngẫu nhiên 3 sản phẩm nếu thấy cả 3 sản phẩm đều loại A thì nhận hộp đó. Nếu ngược lại thì loại hộp. Giả sử kiểm tra 100 hộp. Xác suất để có 25 hộp được nhận là: a\\. 0,4400 b. 0,3100 c. 0,0595 d. 0,0968 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 171,
+        text: `Giả sử xác suất bắn trúng mục tiêu là 0,6. Xác suất trong 170 lần bắn thì có từ 80 đến 100 lần bắn trúng mục tiêu là:`,
+        options: [
+          "0,3780 b. 0,2940 c. 0,5131 d. 0,4271",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 172,
+        text: `Tuổi thọ của một loại côn trùng là một BNN X (đơn vị là tháng) với hàm mật độ xác suất như sau:<br>
+$f(x)=\\begin{cases} kx^{2}(4-x) & ;\\; x\\in[0;4]\\\\ 0 & ;\\; x\\notin[0;4]\\end{cases}$<br>
+Tính xác suất để côn trùng chết trước khi nó được một tháng tuổi.`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 173,
+        text: ` Một phân xưởng có 3 máy. Xác suất để mỗi máy sản xuất ra sản phẩm đạt tiêu chuẩn kỹ thuật lần lượt là 0,9; 0,8; 0,7. Trong một giờ mỗi máy sản xuất được tối đa 5 sản phẩm. Để trong một giờ cả 3 máy sản xuất được ít nhất 14 sản phẩm đạt tiêu chuẩn kỹ thuật thì xác suất là: a\\. 0,516 b. 0,651 c. 0,156 d. 0,016 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 174,
+        text: ` Chia ngẫu nhiên 9 máy tính (trong đó có 3 máy kém chất lượng) thành 3 phần, mỗi phần 3 máy. Xác suất để mỗi phần có 1 máy kém chất lượng là: a\\. $\\frac{7}{23}$ b. $\\frac{9}{23}$ c. $\\frac{\\mathbf{9}}{\\mathbf{28}}$ d. $\\frac{5}{28}$ `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 175,
+        text: ` Từ lô 100 sản phẩm, trong đó có 25 sản phẩm tốt, ta lấy ngẫu nhiên 15 sản phẩm. Xác suất để có ít nhất 1 sản phẩm tốt là: a\\. 0,881 b. 0,991 c. 0,661 d. 0,771 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "b",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 176,
+        text: `Máy tự động sản xuất ra sản phẩm với tỷ lệ sản phẩm tốt là 99%. Cho máy sản xuất 200 sản phẩm. Xác suất có ít nhất 199 sản phẩm tốt là:`,
+        options: [
+          "0,4046 b. 0,0464 c. 0,9536 d. 0,5954",
+          "",
+          "",
+          ""
+        ],
+        answer: "a",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 177,
+        text: ` Một hộp đựng 4 quả cầu xanh (mỗi quả được ghi các số từ I đến IV); 5 quả cầu đỏ (được ghi các số từ I đến V) và 6 quả cầu vàng (được ghi các số từ I đến VI). Chọn ngẫu nhiên từ hộp đó ra 3 quả cầu. Xác suất chọn được 3 quả cầu khác màu và khác số là: a\\. $\\frac{24}{91}$ b. $\\frac{20}{91}$ c. $\\frac{\\mathbf{64}}{\\mathbf{455}}$ d. $\\frac{391}{455}$ `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 178,
+        text: ` Xếp ngẫu nhiên 10 người, trong đó có Xuân và Hạ lên 3 toa tàu. Xác suất để Xuân và Hạ lên cùng một toa là: a\\. $\\frac{1}{9}$ b. $\\frac{2}{9}$ c. $\\frac{1}{15}$ d. $\\frac{\\mathbf{1}}{\\mathbf{3}}$ `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "d",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 179,
+        text: ` Trong kho để 20 bao hàng, trong đó có 12 bao loại I (chứa 60% hàng loại tốt) và những bao loại II (chứa 30% hàng loại tốt). Lấy ngẫu nhiên một bao và từ bao đó lấy ngẫu nhiên một sản phẩm thì được sản phẩm loại tốt. Xác suất để sản phẩm loại tốt đó thuộc bao loại I là: a\\. 0,048 b. 0,48 c. 0,75 d. 0,075 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 180,
+        text: ` Cho mẫu: 12,4; 15,5; 23,9; 35,8; 39,2; 43,1; 52,7; 62,8; 68,5. Giá trị trung bình và độ lệch chuẩn điều chỉnh của mẫu là: > a\\. x̄ = 92,6593; s = 163,0458 b. x̄ = 58,8432; s = 15,0514 > > c. x̄ = 39,3222; s = 19,8064 d. x̄ = 64,2898; s = 144,0164 `,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      },
+      {
+        id: 181,
+        text: ` Chiều cao của một loại cây là biến ngẫu nhiên X(cm) có phân phối chuẩn, X \\~ N(22; 22). Tỷ lệ cây có chiều cao từ 20cm đến 24cm là: a\\. 0,6526 b. 0,6226 c. 0,6826 d. 0,7026`,
+        options: [
+          "",
+          "",
+          "",
+          ""
+        ],
+        answer: "c",
+        hint: "Xem lại công thức liên quan đến câu hỏi này."
+      }
+    ];
+
+    let currentIndex = 0;
+    let selectedAnswer = null;
+    let isChecked = false;
+    let totalAttempts = 0;
+    let correctFirstTry = 0;
+    let firstTry = true;
+    const keys = ["a", "b", "c", "d"];
+
+    const qNum = document.getElementById("qNum");
+    const qText = document.getElementById("qText");
+    const optionsEl = document.getElementById("options");
+    const feedback = document.getElementById("feedback");
+    const btnNext = document.getElementById("btnNext");
+    const progressText = document.getElementById("progressText");
+    const progressFill = document.getElementById("progressFill");
+    const attemptInfo = document.getElementById("attemptInfo");
+    const quizCard = document.getElementById("quizCard");
+    const resultScreen = document.getElementById("resultScreen");
+    const progressWrap = document.getElementById("progressWrap");
+
+    function typeset() {
+      if (window.MathJax && MathJax.typesetPromise) {
+        MathJax.typesetPromise([qText, optionsEl]).catch(() => {});
+      }
+    }
+
+    function loadQuestion() {
+      const q = questions[currentIndex];
+      selectedAnswer = null;
+      isChecked = false;
+      firstTry = true;
+
+      qNum.textContent = `Câu hỏi ${q.id}`;
+      qText.innerHTML = q.text;
+
+      optionsEl.innerHTML = "";
+      q.options.forEach((opt, i) => {
+        const div = document.createElement("div");
+        div.className = "option";
+        div.dataset.key = keys[i];
+        div.innerHTML = `
+          <input type="radio" name="answer" id="opt${i}" value="${keys[i]}" />
+          <label class="option-label" for="opt${i}">
+            <span class="option-key">${keys[i].toUpperCase()}.</span> ${opt}
+          </label>
+        `;
+        div.addEventListener("click", () => selectOption(div, keys[i]));
+        optionsEl.appendChild(div);
+      });
+
+      feedback.className = "feedback";
+      feedback.textContent = "";
+      btnNext.textContent = "Kiểm tra";
+      btnNext.disabled = true;
+
+      const pct = (currentIndex / questions.length) * 100;
+      progressFill.style.width = pct + "%";
+      progressText.textContent = `Câu ${currentIndex + 1} / ${questions.length}`;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      typeset();
+    }
+
+    function selectOption(el, key) {
+      if (isChecked && key !== questions[currentIndex].answer) return;
+      document.querySelectorAll(".option").forEach(o => {
+        if (!o.classList.contains("correct")) o.classList.remove("selected", "wrong");
+      });
+      el.classList.add("selected");
+      selectedAnswer = key;
+      document.getElementById(el.querySelector("input").id).checked = true;
+      btnNext.disabled = false;
+    }
+
+    function checkAnswer() {
+      const q = questions[currentIndex];
+      totalAttempts++;
+      attemptInfo.textContent = `Lần thử: ${totalAttempts}`;
+
+      if (selectedAnswer === q.answer) {
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          o.classList.add("disabled");
+          if (o.dataset.key === q.answer) {
+            o.classList.remove("selected", "wrong");
+            o.classList.add("correct");
+          }
+        });
+        feedback.className = "feedback show correct";
+        feedback.innerHTML = firstTry
+          ? "✅ Chính xác! Bạn đã chọn đúng ngay lần đầu."
+          : "✅ Đúng rồi! Tiếp tục nhé.";
+        if (firstTry) correctFirstTry++;
+        btnNext.textContent = currentIndex === questions.length - 1 ? "Xem kết quả" : "Câu tiếp theo →";
+        btnNext.disabled = false;
+        btnNext.onclick = nextQuestion;
+      } else {
+        firstTry = false;
+        isChecked = true;
+        document.querySelectorAll(".option").forEach(o => {
+          if (o.dataset.key === selectedAnswer) {
+            o.classList.remove("selected");
+            o.classList.add("wrong");
+          }
+        });
+        feedback.className = "feedback show wrong";
+        feedback.innerHTML = `❌ Sai rồi! Gợi ý: ${q.hint}<br><strong>Hãy chọn lại đáp án đúng để tiếp tục.</strong>`;
+        btnNext.textContent = "Chọn lại";
+        btnNext.disabled = true;
+        setTimeout(() => {
+          isChecked = false;
+          document.querySelectorAll(".option").forEach(o => {
+            if (!o.classList.contains("correct")) o.classList.remove("disabled", "wrong");
+          });
+        }, 600);
+      }
+    }
+
+    function nextQuestion() {
+      currentIndex++;
+      if (currentIndex >= questions.length) {
+        showResult();
+      } else {
+        btnNext.onclick = checkAnswer;
+        loadQuestion();
+      }
+    }
+
+    function showResult() {
+      quizCard.classList.add("hidden");
+      progressWrap.classList.add("hidden");
+      resultScreen.classList.remove("hidden");
+      const score = Math.round((correctFirstTry / questions.length) * 100);
+      document.getElementById("finalScore").textContent = score;
+      document.getElementById("statCorrect").textContent = correctFirstTry;
+      document.getElementById("statTotal").textContent = questions.length;
+      document.getElementById("statAttempts").textContent = totalAttempts;
+    }
+
+    function restart() {
+      currentIndex = 0;
+      totalAttempts = 0;
+      correctFirstTry = 0;
+      resultScreen.classList.add("hidden");
+      quizCard.classList.remove("hidden");
+      progressWrap.classList.remove("hidden");
+      btnNext.onclick = checkAnswer;
+      loadQuestion();
+    }
+
+    btnNext.onclick = checkAnswer;
+    document.getElementById("btnRestart").onclick = restart;
+    loadQuestion();
+  </script>
+</body>
+</html>
