@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trắc nghiệm Lý thuyết đồ thị</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1d2330;--mut:#5b6475;--line:#dfe3ea;--acc:#1f5fbf}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Times New Roman",Cambria,"Segoe UI",serif}
+header.top{background:var(--acc);color:#fff;padding:22px 16px;text-align:center}
+header.top h1{margin:0;font:700 24px/1.3 "Segoe UI",Arial,sans-serif}
+header.top p{margin:6px 0 0;font:14px "Segoe UI",Arial,sans-serif;opacity:.9}
+main{max-width:900px;margin:18px auto;padding:0 12px 40px}
+.cau{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 14px}
+.tieude{margin:0 0 6px;font:700 17px/1.4 "Times New Roman",Cambria,serif}
+.de .dong{margin:2px 0}
+.toan-khoi{margin:6px 0 6px 12px}
+.hinh-wrap{margin:8px 0}
+img.hinh{max-width:100%;height:auto;vertical-align:middle}
+.dapans{margin-top:6px}
+.dapan{display:flex;align-items:center;gap:8px;margin:5px 0;padding-left:4px}
+.dapan:has(img){align-items:flex-start}
+.nhan-w{flex:0 0 1.6em}
+.noidung{flex:1;min-width:0}
+/* phân số */
+.frac{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.25}
+.frac>.num{border-bottom:1.5px solid currentColor;padding:0 4px}
+.frac>.den{padding:0 4px}
+sub,sup{line-height:0}
+/* ma trận: không cần MathJax */
+.mx{display:inline-block;vertical-align:middle;position:relative;padding:2px 12px;margin:2px 3px}
+.mx table{border-collapse:separate;border-spacing:0;margin:0}
+.mx td{padding:1px 9px;text-align:center;white-space:nowrap;line-height:1.35;font-variant-numeric:tabular-nums}
+.mx::before,.mx::after{content:"";position:absolute;top:0;bottom:0;width:7px;border:0 solid #000}
+.mx.par::before{left:0;border-left-width:1.6px;border-radius:9px 0 0 9px/50% 0 0 50%}
+.mx.par::after{right:0;border-right-width:1.6px;border-radius:0 9px 9px 0/0 50% 50% 0}
+.mx.sq::before{left:0;border-width:1.6px 0 1.6px 1.6px}
+.mx.sq::after{right:0;border-width:1.6px 1.6px 1.6px 0}
+.mx.bar::before{left:2px;width:0;border-left-width:1.6px}
+.mx.bar::after{right:2px;width:0;border-right-width:1.6px}
+.mx.none::before,.mx.none::after{display:none}
+.mx.none{padding:2px 4px}
+.rad{border-top:1px solid currentColor;padding:0 2px}
+/* bảng: đường lưới đơn nét */
+table.bang{border-collapse:collapse;margin:8px 0}
+table.bang td,table.bang th{border:1px solid #000;padding:4px 10px;text-align:center}
+</style>
+</head>
+<body>
+<header class="top"><h1>Trắc nghiệm Lý thuyết đồ thị</h1><p>157 câu hỏi</p></header>
+<main>
+<section class="cau">
+<h2 class="tieude">Câu 1:</h2>
+<div class="de"><div class="dong">Một đồ thị vô hướng có 19 cạnh và mỗi đỉnh đều có bậc lớn hơn hoặc bằng 3. Hỏi đồ thị này có tối đa bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">19</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>12</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">38</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 2:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E). Biết rằng G có 12 cạnh và mỗi đỉnh đều có bậc là 2. Hỏi đồ thị G có bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">24</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>12</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 3:</h2>
+<div class="de"><div class="dong">Đồ thị có hướng G = (V, E) được gọi là liên thông mạnh khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Nếu đỉnh u ∈ V thì tồn tại đỉnh v ≠ u kề với u</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Tồn tại 2 đỉnh u, v ∈ V sao cho deg(u) + deg(v)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Luôn tìm được đường đi giữa 2 đỉnh bất kì u, v ∈ V</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Giữa 2 đỉnh bất kì u, v </b><b>∈</b><b> V, luôn tìm được đường đi từ u đến v và từ v đến u</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 4:</h2>
+<div class="de"><div class="dong">Cho đồ thị có hướng G = (V, E) có n đỉnh, hãy chọn phát biểu ĐÚNG:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Tổng bậc ra lớn hơn tổng bậc vào một đơn vị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Tổng bậc ra bằng số đỉnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Tổng bậc vào lớn hơn tổng bậc ra một đơn vị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Tổng bậc vào bằng số cạnh của đồ thị</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 5:</h2>
+<div class="de"><div class="dong">Đồ thị lưỡng phân K<sub>m,n</sub> có bao nhiêu cạnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">m</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">m + n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>m*n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">n</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 6:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như hình vẽ. Một đường đi sơ cấp có độ dài 4 là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image1.png" width="117" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">b, c, d, b, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>a, b, c, d, e</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">e, f, c, d, a</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, b, e, a, f</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 7:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E). Biết rằng G có 6 đỉnh, trong đó có 2 đỉnh bậc 4; 2 đỉnh bậc 6 và 2 đỉnh bậc là 8. Hỏi đồ thị G có bao nhiêu cạnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">8</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>18</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 8:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E), cạnh e ∈ E gọi là cạnh cầu nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>khi xóa bỏ cạnh e sẽ làm tăng số thành phần liên thông của đồ thị</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">khi xóa bỏ cạnh e sẽ làm giảm số thành phần liên thông của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">cạnh e là khuyên</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">cạnh e là cạnh bội</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 9:</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Cạnh nào dưới đây là cạnh cầu?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image2.png" width="142" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Cạnh (b,c)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Cạnh (b,d)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Cạnh (c,d)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Cạnh (a,b)</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 10:</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị sau là:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image3.png" width="142" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>3</td><td>2</td></tr><tr><td>3</td><td>0</td><td>1</td></tr><tr><td>2</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><span class="mx par"><table><tr><td><b>0</b></td><td><b>2</b></td><td><b>3</b></td></tr><tr><td><b>2</b></td><td><b>0</b></td><td><b>1</b></td></tr><tr><td><b>3</b></td><td><b>1</b></td><td><b>0</b></td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>3</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>2</td><td>3</td></tr><tr><td>2</td><td>1</td><td>1</td></tr><tr><td>3</td><td>1</td><td>0</td></tr></table></span></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 11:</h2>
+<div class="de"><div class="dong">Đỉnh v ∈ V của đồ thị vô hướng G = (V, E) gọi là có bậc n nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị G có n – 1 đỉnh.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>v kề với n – 1 đỉnh khác trong đồ thị G.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">v kề với n đỉnh khác trong đồ thị G.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị G có n đỉnh.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 12:</h2>
+<div class="de"><div class="dong">Khuyên trong đồ thị là một cạnh có:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đỉnh đầu bậc lẻ và đỉnh cuối bậc chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Không có khái niệm này</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đỉnh đầu bậc chẵn và đỉnh cuối bậc lẻ.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>đỉnh đầu và đỉnh cuối trùng nhau.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 13:</h2>
+<div class="de"><div class="dong">Cho đồ thị G có ma trận trọng số như sau:</div>
+<div class="toan-khoi"><span class="mx sq"><table><tr><td>0</td><td>5</td><td>4</td><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>5</td><td>0</td><td>1</td><td>4</td><td>0</td><td>0</td><td>2</td><td>8</td></tr><tr><td>4</td><td>1</td><td>0</td><td>7</td><td>2</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>4</td><td>7</td><td>0</td><td>5</td><td>4</td><td>5</td><td>0</td></tr><tr><td>0</td><td>0</td><td>2</td><td>5</td><td>0</td><td>4</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>4</td><td>4</td><td>0</td><td>8</td><td>0</td></tr><tr><td>0</td><td>2</td><td>0</td><td>5</td><td>0</td><td>8</td><td>0</td><td>6</td></tr><tr><td>0</td><td>8</td><td>0</td><td>0</td><td>0</td><td>0</td><td>6</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>4</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">3</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 14:</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị có hướng G = (V, E) thì:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">không được là ma trận vuông</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>có thể là ma trận không đối xứng</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">luôn là ma trận đối xứng</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">luôn là ma trận đơn vị</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 15:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như hình vẽ. Một chu trình có độ dài 4 là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image4.png" width="156" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>c, f, e, d, c</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">b, c, d, e, f</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a, b, c, f, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">c, f, e, d, e</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 16:</h2>
+<div class="de"><div class="dong">Đồ thị G = (V, E) là một đa đồ thị có hướng thì:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>G có cung bội.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G không có cung bội.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có số lượng đỉnh là số lẻ.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G không có khuyên.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 17:</h2>
+<div class="de"><div class="dong">Đồ thị vô hướng G = (V, E) được gọi là liên thông khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Nếu đỉnh u ∈ V thì tồn tại đỉnh v ≠ u đều kề với u</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">nếu đỉnh u ∈ V thì tồn tại v ≠ u kề với u</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>luôn tìm được đường đi giữa 2 đỉnh bất kì u, v </b><b>∈</b><b> V</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">tồn tại 2 đỉnh u, v ∈ V sao cho deg(u) + deg(v)</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 18:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G và đồ thị Ḡ là đồ thị bù của G. Hãy chọn phát biểu đúng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Số cạnh của G bằng số đỉnh của Ḡ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Số đỉnh của G khác số đỉnh của Ḡ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Số cạnh của G bằng số cạnh của Ḡ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Số đỉnh của G bằng số đỉnh của Ḡ</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 19:</h2>
+<div class="de"><div class="dong">Đỉnh v ∈ V của đồ thị vô hướng G = (V, E) gọi là đỉnh cô treo nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">v có bậc là 0</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">v có bậc là số lẻ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>v có bậc là 1</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">v có bậc là số chẵn</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 20:</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Đỉnh nào dưới đây là đỉnh treo?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image5.png" width="155" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đỉnh e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đỉnh d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Đỉnh c</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đỉnh b</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 21:</h2>
+<div class="de"><div class="dong">Giả sử đồ thị G₁ và G₂ là hai đồ thị đẳng cấu với nhau. Hãy chọn phát biểu đúng</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Số đỉnh của G₂ lớn hơn số đỉnh của G₁</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Số đỉnh của G₁ lớn hơn số đỉnh của G₂</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Số đỉnh của G₂ bằng số cạnh của G₁</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Số đỉnh của G₁ bằng số đỉnh của G₂</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 22:</h2>
+<div class="de"><div class="dong">Đồ thị G = (V, E) là một đơn đồ thị vô hướng thì:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">G có thể có cạnh bội.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G có khuyên.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có cạnh bội.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>G không có khuyên.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 23:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như hình vẽ. Một đường đi đơn có độ dài 4 là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image6.png" width="174" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">d, b, c, d, b</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, b, a, b, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>b, c, f, e, a</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, b, c, b, d</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 24:</h2>
+<div class="de"><div class="dong">Tổng các phần tử của ma trận kề của đồ thị vô hướng đúng bằng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Số cạnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Một nửa số cạnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Số đỉnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Hai lần số cạnh của đồ thị</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 25:</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Đỉnh nào dưới đây là đỉnh cô lập?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image5.png" width="155" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đỉnh e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đỉnh b</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đỉnh c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Đỉnh d</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 26:</h2>
+<div class="de"><div class="dong">Đồ thị sau đây còn được gọi là đồ thị:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image7.png" width="143" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">vòng</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đều bậc một</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đầy đủ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>lưỡng phân</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 27 :</h2>
+<div class="de"><div class="dong">Hãy chọn khẳng định đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Một đường đi có đi qua cạnh nào đó lần thứ hai được gọi là đường đi đơn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Một đường đi có đi qua đỉnh nào lần thứ hai được gọi là đường đi đơn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Một đường đi không qua đỉnh nào lần thứ hai được gọi là đường đi đơn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Một đường đi không qua cạnh nào lần thứ hai được gọi là đường đi đơn.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 28 :</h2>
+<div class="de"><div class="dong">Giả sử đơn đồ thị G có 15 cạnh và đồ thị bù Ḡ của G có 13 cạnh. Hỏi đồ thị G có bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">13</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">15</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">28</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>8</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 29 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như hình vẽ. Một đường đi có độ dài 5 là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image6.png" width="174" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>a, b, d, e, a, f</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, b, f, e, d, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">b, c, f, e, a, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, b, c, d, e, c</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 30 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E), đỉnh u ∈ V gọi là đỉnh cắt (điểm khớp) nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đỉnh u luôn là đỉnh cô lập</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>khi xóa bỏ đỉnh u và các cạnh liên thuộc với nó thì sẽ làm tăng số thành phần liên thông của đồ thị</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đỉnh u luôn là đỉnh treo</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">khi xóa bỏ đỉnh u và các cạnh liên thuộc với nó thì sẽ làm giảm số thành phần liên thông của đồ thị</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 31 :</h2>
+<div class="de"><div class="dong">Đỉnh v ∈ V của đồ thị vô hướng G = (V, E) gọi là đỉnh cô lập nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">v có bậc là 1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">v có bậc là số lẻ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">v có bậc là số chẵn</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>v có bậc là 0</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 32 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị sau là:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image8.png" width="134" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><span class="mx par"><table><tr><td><b>0</b></td><td><b>1</b></td><td><b>2</b></td></tr><tr><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td></tr><tr><td><b>2</b></td><td><b>1</b></td><td><b>0</b></td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>2</td><td>1</td></tr><tr><td>2</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></span></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 33 :</h2>
+<div class="de"><div class="dong">Mỗi đỉnh của đồ thị đầy đủ Kₙ có bậc là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2n – 1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>n – 1</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 34 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị sau là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image9.png" width="142" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><span class="mx par"><table><tr><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td></tr><tr><td><b>0</b></td><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td></tr><tr><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr><tr><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung"><span class="mx par"><table><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung"><span class="mx par"><table><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung"><span class="mx par"><table><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>0</td><td>0</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td><td>0</td></tr></table></span></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 35 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị vô hướng G = (V, E) là ma trận:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>đối xứng</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">không đối xứng</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">tam giác trên</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">tam giác dưới</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 36 :</h2>
+<div class="de"><div class="dong">Đồ thị G = (V, E) là một đơn đồ thị có hướng thì:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>G không có cung bội.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G có thể có cung bội.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có số lượng đỉnh là số chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G không có khuyên.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 37 :</h2>
+<div class="de"><div class="dong">Bậc của mọi đỉnh trong thị vòng Cₙ bằng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">n – 1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 38 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E) có các đỉnh có bậc lần lượt là: 4, 3, 3, 2, 2. Hỏi đồ thị G có bao nhiêu cạnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>7</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">5</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 39 :</h2>
+<div class="de"><div class="dong">Tổng các phần tử của ma trận kề của đồ thị có hướng đúng bằng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>Số cạnh của đồ thị</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Một nửa số cạnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Hai lần số cạnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Số đỉnh của đồ thị</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 40 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E). Biết rằng G có 15 cạnh, 3 đỉnh có bậc là 4 và các đỉnh còn lại có bậc là 3. Hỏi đồ thị G có tất cả bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>9</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">6</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 41 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E) có n đỉnh, hãy chọn phát biểu SAI:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Tổng bậc của các đỉnh bậc lẻ là số chẵn</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Số các đỉnh bậc lẻ là số chẵn</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Nếu đồ thị có đúng hai đỉnh cùng bậc thì hai đỉnh này không thể đồng thời có bậc 0 hoặc bậc n - 1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Số các đỉnh bậc chẵn là số lẻ</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 42 :</h2>
+<div class="de"><div class="dong">Đồ thị G = (V, E) là một đa đồ thị vô hướng thì:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">G có thể có khuyên.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G không có cạnh bội.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G phải có khuyên.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>G có cạnh bội.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 43 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị K₁,₃ là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><span class="mx par"><table><tr><td><b>0</b></td><td><b>1</b></td><td><b>1</b></td><td><b>1</b></td></tr><tr><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr><tr><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr><tr><td><b>1</b></td><td><b>0</b></td><td><b>0</b></td><td><b>0</b></td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td><td>0</td></tr></table></span></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 44 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị sau là:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image10.png" width="133" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>1</td><td>1</td></tr><tr><td>0</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>1</td></tr><tr><td>1</td><td>0</td><td>1</td></tr><tr><td>1</td><td>1</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung"><span class="mx par"><table><tr><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>2</td></tr><tr><td>0</td><td>2</td><td>0</td></tr></table></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><span class="mx par"><table><tr><td><b>0</b></td><td><b>1</b></td><td><b>0</b></td></tr><tr><td><b>1</b></td><td><b>0</b></td><td><b>1</b></td></tr><tr><td><b>1</b></td><td><b>1</b></td><td><b>0</b></td></tr></table></span></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 45 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Đỉnh nào dưới đây là đỉnh cắt?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image11.png" width="170" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đỉnh h</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Đỉnh e</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đỉnh f</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đỉnh g</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 46 :</h2>
+<div class="de"><div class="dong">Hai đỉnh bất kì u, v ∈ V của đồ thị G = (V, E) được gọi là kề nhau nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">u, v cùng có bậc chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">u bậc chẵn, v bậc lẻ (hoặc ngược lại).</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">u, v cùng có bậc lẻ.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>u, v là một cạnh (hoặc cung) của đồ thị.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 47 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G = (V, E), hãy cho biết đâu là tính chất đúng của một đa đồ thị có hướng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có nhiều nhất một cung nối; không phân biệt thứ tự các đỉnh</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có nhiều nhất một cung nối; có phân biệt thứ tự các đỉnh</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có thể có nhiều hơn một cung nối; không phân biệt thứ tự các đỉnh</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Giữa hai đỉnh bất kì u, v </b><b>∈</b><b> V có thể có nhiều hơn một cung nối; có phân biệt thứ tự các đỉnh</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 48 :</h2>
+<div class="de"><div class="dong">Cho đồ thị có ma trận trọng lượng như bên dưới. Hãy cho biết đường đi ngắn nhất từ đỉnh 2 đến đỉnh 4 là dãy đỉnh nào sau đây?</div>
+<div class="toan-khoi"><span class="mx sq"><table><tr><td>0</td><td>1</td><td>3</td><td>∞</td><td>∞</td></tr><tr><td>−1</td><td>0</td><td>0</td><td>10</td><td>9</td></tr><tr><td>6</td><td>3</td><td>0</td><td>2</td><td>7</td></tr><tr><td>1</td><td>4</td><td>5</td><td>0</td><td>−1</td></tr><tr><td>−2</td><td>2</td><td>3</td><td>3</td><td>0</td></tr></table></span></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">2 – 3 – 1 – 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2 – 3 – 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2 – 1 – 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>2 – 1 – 3 – 4</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 49 :</h2>
+<div class="de"><div class="dong">Đồ thị lưỡng phân K<sub>m,n</sub> có bao nhiêu đỉnh ?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">m</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>m + n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">m*n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">n</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 50 :</h2>
+<div class="de"><div class="dong">Đồ thị đầy đủ Kₙ có bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">n – 1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">2n – 1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 51 :</h2>
+<div class="de"><div class="dong">Đồ thị k đều n đỉnh thì có bao nhiêu cạnh</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">|E| = <span class="frac"><span class="num">n * k</span><span class="den">3</span></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">|E| = <span class="frac"><span class="num">k * (k − 1)</span><span class="den">2</span></span></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>|E| = </b><span class="frac"><span class="num">n * k</span><span class="den">2</span></span><b> </b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">|E| = n * k</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 52 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như hình vẽ. Một chu trình có độ dài 4 là:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image12.png" width="146" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>c, f, e, d, c</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, b, c, f, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">c, f, e, d, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">b, c, d, e, f</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 53 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E), cạnh e ∈ E gọi là cạnh cầu nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">cạnh e là khuyên</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">cạnh e là cạnh bội</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">khi xóa bỏ cạnh e sẽ làm giảm số thành phần liên thông của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>khi xóa bỏ cạnh e sẽ làm tăng số thành phần liên thông của đồ thị</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 54 :</h2>
+<div class="de"><div class="dong">Ma trận kề của đồ thị vô hướng G = (V, E) là ma trận:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">tam giác trên</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">tam giác dưới</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>đối xứng</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">không đối xứng</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 55 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G = (V, E), hãy cho biết đâu là tính chất đúng của một đa đồ thị có hướng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có nhiều nhất một cung nối; có phân biệt thứ tự các đỉnh</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có thể có nhiều hơn một cung nối; không phân biệt thứ tự các đỉnh</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Giữa hai đỉnh bất kì u, v </b><b>∈</b><b> V có thể có nhiều hơn một cung nối; có phân biệt thứ tự các đỉnh</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Giữa hai đỉnh bất kì u, v ∈ V có nhiều nhất một cung nối; không phân biệt thứ tự các đỉnh</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 56 :</h2>
+<div class="de"><div class="dong">Cho đồ thị có hướng G = (V, E) có n đỉnh, hãy chọn phát biểu ĐÚNG:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>Tổng bậc vào bằng số cạnh của đồ thị</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Tổng bậc ra bằng số đỉnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Tổng bậc ra lớn hơn tổng bậc vào một đơn vị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Tổng bậc vào lớn hơn tổng bậc ra một đơn vị</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 57 :</h2>
+<div class="de"><div class="dong">Bậc của mọi đỉnh trong thị vòng C<sub>n</sub> bằng:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">n – 1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 58 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả thực hiện thuật toán BFS(a)</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image13.png" width="191" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>a, d, e, b, f, c</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, e, d, f, c, b</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a, d, b, f, c, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, e, c, f, b, d</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 59 :</h2>
+<div class="de"><div class="dong">Đồ thị vô hướng liên thông G = (V, E) có chu trình Euler khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đồ thị G có đúng hai đỉnh bậc chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đồ thị G có đúng hai đỉnh bậc lẻ.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>tất cả các đỉnh của G đều có bậc chẵn.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">tất cả các đỉnh của G đều có bậc lẻ.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 60 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong"> W = <span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết độ dài đường đi ngắn nhất từ đỉnh D đến đỉnh C</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">-1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>-4</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 61 :</h2>
+<div class="de"><div class="dong">Thuật toán Dijkstra được áp dụng trong trường hợp nào sau đây?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị có hướng có trọng số âm</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị vô hướng có trọng số âm</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Đồ thị vô hướng hoặc có hướng có trọng số không âm</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị vô hướng hoặc có hướng có trọng số âm</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 62 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W = <span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết giá trị tại dòng thứ 2 cột thứ 1 của ma trận trọng lượng thứ hai (A2) là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>C.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">-1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">-4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 63 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một chu trình Hamilton của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image14.png" width="275" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">1,4,3,2,7,6,5,10,9,8,7,2,1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>1,2,3,6,7,8,9,10,5,4,1</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1,2,3,6,9,8,7,6,5,4,1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1,2,3,4,5,6,7,8,9,10,5,4,1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 64 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W = <span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết độ dài đường đi ngắn nhất từ đỉnh A đến đỉnh D</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>5</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">-4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">-1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">3</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 65 :</h2>
+<div class="de"><div class="dong">Chu trình Hamilton là chu trình:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 66 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả thực hiện thuật toán DFS(b)</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image15.png" width="189" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">b, e, g, f, h, d, c, a</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>b, g, e, f, h, d, c, a</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">b, g, e, h, f, d, c, a</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">b, d, a, b, g, e, f, h</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 67 :</h2>
+<div class="de"><div class="dong">Đồ thị vô hướng liên thông G = (V, E) có đường đi Euler nhưng không có chu trình Euler khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">tất cả các đỉnh của G đều có bậc chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>đồ thị G có đúng hai đỉnh bậc lẻ.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">tất cả các đỉnh của G đều có bậc lẻ.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">đồ thị G có đúng hai đỉnh bậc chẵn.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 68 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Đường đi ngắn nhất từ đỉnh E đến đỉnh N có độ dài bằng:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image16.png" width="341" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">8</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">9</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>11</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 69:</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Đường đi ngắn nhất từ đỉnh N đến đỉnh B có độ dài bằng:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image17.png" width="365" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">11</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>12</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">15</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">10</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 70 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một đường đi Hamilton của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image18.png" width="238" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">e, c, f, d, a, b</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>b, f, c, e, d, a</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a, e, c, b, f, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">f, e, d, b, f, c</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 71 :</h2>
+<div class="de"><div class="dong">Đồ thị G được gọi là đồ thị nửa Hamilton khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">G có đường đi Euler</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G không có chu trình Hamilton</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>G có đường đi Hamilton</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G có chu trình Euler</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 72 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào chỉ có đường đi Euler nhưng không có chu trình Euler?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image19.png" width="269" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị (2)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị (4)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị (3)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Đồ thị (1)</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 73 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một chu trình Euler của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image20.png" width="296" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">D.1,4,3,6,5,10,9,8,7,6,2,1,2,6,5,4,3,2,1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1,4,6,9,8,7,3,2,4,5,1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>1,4,6,9,10,5,9,8,7,6,3,7,2,6,5,4,3,2,1</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1,4,5,10,9,8,7,3,2,1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 74 :</h2>
+<div class="de"><div class="dong">Đồ thị G được gọi là đồ thị nửa Euler khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>G có đường đi Euler</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G có chu trình Hamilton</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có đường đi Hamilton</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G không có chu trình Euler</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 75 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một đường đi Euler của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image21.png" width="266" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">a, e, c, f, b, d, f, e, a</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, e, c, f, b, f, d, e, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a, e, c, f, b, d, e, f, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>a, e, c, f, b, d, f, e, d</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 76 :</h2>
+<div class="de"><div class="dong">Cho đồ thị có ma trận trọng lượng như bên dưới. Hãy cho biết đường đi ngắn nhất từ đỉnh 1 đến đỉnh 4 là dãy đỉnh nào sau đây?</div>
+<div class="toan-khoi"><span class="mx sq"><table><tr><td>0</td><td>−1</td><td>2</td><td>8</td></tr><tr><td>∞</td><td>0</td><td>2</td><td>5</td></tr><tr><td>2</td><td>∞</td><td>0</td><td>−3</td></tr><tr><td>∞</td><td>5</td><td>∞</td><td>0</td></tr></table></span></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>1 - 2 - 3 - 4</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1 - 3 - 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1 - 3 - 2 - 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1 - 2 - 4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 77 :</h2>
+<div class="de"><div class="dong">Thuật toán Dijkstra được áp dụng để:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">tìm đường đi ngắn nhất giữa hai đỉnh bất kì của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>tìm đường đi ngắn nhất từ một đỉnh đến các đỉnh còn lại của đồ thị.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">tìm cây khung nhỏ nhất của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">tìm đường đi ngắn nhất giữa các cặp đỉnh bất kì của đồ thị.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 78 :</h2>
+<div class="de"><div class="dong">Đồ thị G được gọi là đồ thị Hamilton khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">G có đường đi Hamilton</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>G có chu trình Hamilton</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có chu trình Euler</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G có đường đi Euler</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 79 :</h2>
+<div class="de"><div class="dong">Chu trình Euler là chu trình:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 80 :</h2>
+<div class="de"><div class="dong">Đường đi Hamilton là đường đi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 81 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đường đi ngắn nhất từ đỉnh a đến đỉnh z là dãy đỉnh nào sau đây?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image22.png" width="238" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">a - c - d - e - f - z</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>a - b - d - c - e - f - z</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a - c - b - d - e - f - z</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a - b - d - c - f - z</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 82 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả thực hiện thuật toán BFS(f)</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image23.png" width="223" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">f, d, e, a, b, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">f, b, c, d, a, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">f, d, e, b, a, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>f, b, c, d, e, a</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 83 :</h2>
+<div class="de"><div class="dong">Đồ thị G được gọi là đồ thị Euler khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>G có chu trình Euler</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">G có chu trình Hamilton</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">G có đường đi Euler</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">G có đường đi Hamilton</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 84 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một chu trình Euler của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image23.png" width="223" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">a, e, c, f, b, d, f, e, a, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, e, c, f, b, d, e, f, d, a</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>a, e, c, f, b, d, f, e, d, a</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, e, c, f, b, f, d, e, d, a</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 85 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đâu là một đường đi Hamilton của đồ thị?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image24.png" width="234" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">1,2,3,4,5,6,7,8,9,10,5,4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>1,2,3,4,5,6,7,8,9,10</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1,2,3,6,9,8,7,6,5,4,1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1,4,3,2,7,6,5,10,9,8,7,2,1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 86 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W = <span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết đường đi ngắn nhất từ đỉnh D đến đỉnh C là dãy đỉnh nào sau đây?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>D – A – B – C</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">C – A – B – D</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">D – B – A – C</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">D – B – C – A</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 87 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. </div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image25.png" width="186" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết kết quả thực hiện thuật toán DFS(g)</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">g, e, f, h, a, b, c, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">g, h, e, f, b, a, c, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>g, b, c, d, a, e, f, h</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">g, d, c, a, b, e, f, h</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 88 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W = <span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết giá trị tại dòng thứ 3 cột thứ 2 của ma trận trọng lượng thứ hai (A2) là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>5</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">-4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">-1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 89:</h2>
+<div class="de"><div class="dong">Đường đi Euler là đường đi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 90:</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E). Hãy chọn khẳng định đúng trong các khẳng định sau:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Thuật toán DFS(i) duyệt tất cả các đỉnh của đồ thị mỗi đỉnh đúng một lần</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Thuật toán DFS(i) luôn tìm ra được đường đi giữa hai đỉnh bất kì của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Thuật toán DFS(i) duyệt tất cả các thành phần liên thông của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Thuật toán DFS(i) duyệt tất cả các đỉnh của đồ thị thuộc cùng thành phần liên thông với i</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 91:</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào có chu trình Euler?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image26.png" width="245" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị (1)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị (2)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Đồ thị (3)</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị (4)</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 92 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả của thuật toán duyệt theo chiều rộng BFS(1)?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image27.png" width="269" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>1, 2, 3, 6, 4, 7, 5, 9, 8, 10</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1, 2, 3, 4, 6, 7, 5, 8, 9, 10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1, 2, 3, 6, 4, 8, 5, 9, 7, 10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1, 3, 2, 6, 4, 7, 5, 8, 9, 10</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 93 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng G = (V, E). Hãy chọn khẳng định đúng trong các khẳng định sau:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Thuật toán DFS(i) duyệt tất cả các đỉnh của đồ thị mỗi đỉnh đúng một lần</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Thuật toán DFS(i) duyệt tất cả các đỉnh của đồ thị thuộc cùng thành phần liên thông với i</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Thuật toán DFS(i) duyệt tất cả các thành phần liên thông của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Thuật toán DFS(i) luôn tìm ra được đường đi giữa hai đỉnh bất kì của đồ thị</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 94 :</h2>
+<div class="de"><div class="dong">Đồ thị có hướng liên thông G = (V, E) có chu trình Euler khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">tổng bậc vào của tất cả các đỉnh bằng tổng bậc ra.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">bậc của tất cả các đỉnh đều là chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>bậc vào và bậc ra tại mỗi đỉnh là bằng nhau.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">bậc của tất cả các đỉnh đều là lẻ.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 95 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả của thuật toán duyệt theo chiều sâu DFS(1)?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image28.png" width="241" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">1, 2, 3, 7, 8, 4, 5, 6, 10, 9</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1, 2, 6, 7, 8, 4, 5, 3, 10, 9</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>1, 2, 3, 4, 5, 10, 9, 6, 7, 8</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1, 2, 3, 6, 8, 4, 5, 7, 10, 9</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 95 :</h2>
+<div class="de"><div class="dong">Thuật toán Dijkstra được áp dụng trong trường hợp nào sau đây?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>Đồ thị vô hướng hoặc có hướng có trọng số không âm</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị vô hướng có trọng số âm</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị có hướng có trọng số âm</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị vô hướng hoặc có hướng có trọng số âm</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 96 :</h2>
+<div class="de"><div class="dong">Đơn đồ thị vô hướng G có thể tô bằng 2 màu khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Tất cả các đỉnh của G đều có bậc lẻ</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Tồn tại chu trình độ dài lẻ trong G</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Không tồn tại chu trình độ dài lẻ trong G</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Tất cả các đỉnh của G đều có bậc chẵn</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 97 :</h2>
+<div class="de"><div class="dong">Nếu G là đồ thị phẳng có cạnh thì sắc số của G sẽ:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">bằng 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">bằng số đỉnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>nhỏ hơn hoặc bằng 4</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">lớn hơn 4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 98 :</h2>
+<div class="de"><div class="dong">Khẳng định nào đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Sắc số của một đồ thị là số màu nhiều nhất cần dùng để tô các đỉnh của đồ thị sao cho hai đỉnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Sắc số của một đồ thị là số màu nhiều nhất cần dùng để tô các cạnh của đồ thị sao cho hai cạnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Sắc số của một đồ thị là số màu ít nhất cần dùng để tô các cạnh của đồ thị sao cho hai cạnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Sắc số của một đồ thị là số màu ít nhất cần dùng để tô các đỉnh của đồ thị sao cho hai đỉnh kề nhau được tô bằng hai màu khác nhau.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 99 :</h2>
+<div class="de"><div class="dong">Cho G là một đơn đồ thị phẳng liên thông với e cạnh và v đỉnh (v ≥ 3) và G không có chu trình độ dài 3. Khi đó ta có:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">e ≤ 3v - 6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">e ≤ 2v - 6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">e ≤ 3v - 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>e ≤ 2v - 4</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 100 :</h2>
+<div class="de"><div class="dong">Hãy cho biết công thức nào là công thức Euler để xác định số miền r dựa vào số đỉnh v và số cạnh e của đồ thị phẳng liên thông trong các công thức sau:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">r = v - e - 2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">r = e - v - 2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>r = e - v + 2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">r = v - e + 2</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 101 :</h2>
+<div class="de"><div class="dong">Nếu đồ thị G chứa đồ thị con đẳng cấu với Kₙ thì sắc số của G sẽ:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>lớn hơn hoặc bằng n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">nhỏ hơn n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">bằng 3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">bằng n</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 102 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào KHÔNG là đồ thị phẳng?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">C₅</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>K₃,₄</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">K₂,₃</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">K₂,₂</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 103 :</h2>
+<div class="de"><div class="dong">Cho G là một đơn đồ thị phẳng liên thông với e cạnh và v đỉnh (v ≥ 3). Khi đó ta có:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">e ≤ 2v - 6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">e ≤ 3v - 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>e ≤ 3v - 6</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">e ≤ 2v - 4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 104 :</h2>
+<div class="de"><div class="dong">Đơn đồ thị đầy đủ Kₙ thì có sắc số là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">n - 1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">3</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 105 :</h2>
+<div class="de"><div class="dong">Tất cả các chu trình độ dài lẻ đều có sắc số là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>3</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 106 :</h2>
+<div class="de"><div class="dong">Tất cả các chu trình độ dài chẵn đều có sắc số là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">3</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 107 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào là đồ thị phẳng?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>K₂,₂</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">K₂,₃</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">K₅</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">K₃,₄</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 108 :</h2>
+<div class="de"><div class="dong">Cho G là một đơn đồ thị phẳng liên thông có 8 đỉnh và mỗi đỉnh đều có bậc là 3. Khi đó số miền của đồ thị là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>6</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">5</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 109 :</h2>
+<div class="de"><div class="dong">Nếu đồ thị G chứa đồ thị con đẳng cấu với Kₙ thì sắc số của G sẽ:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>lớn hơn hoặc bằng n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">bằng n</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">bằng 3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">nhỏ hơn n</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 110 :</h2>
+<div class="de"><div class="dong">Đơn đồ thị đầy đủ Kₙ thì có sắc số là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>n</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">n – 1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 111 :</h2>
+<div class="de"><div class="dong">Đơn đồ thị vô hướng G có thể tô bằng 2 màu khi và chỉ khi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Tất cả các đỉnh của G đều có bậc chẵn</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Không tồn tại chu trình độ dài lẻ trong G</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Tồn tại chu trình độ dài lẻ trong G</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Tất cả các đỉnh của G đều có bậc lẻ</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 112 :</h2>
+<div class="de"><div class="dong">Cho G là một đơn đồ thị phẳng liên thông có 8 đỉnh và mỗi đỉnh đều có bậc là 3. Khi đó số miền của đồ thị là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>6</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">5</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 113 :</h2>
+<div class="de"><div class="dong">Khẳng định nào đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Sắc số của một đồ thị là số màu ít nhất cần dùng để tô các cạnh của đồ thị sao cho hai cạnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Sắc số của một đồ thị là số màu nhiều nhất cần dùng để tô các đỉnh của đồ thị sao cho hai đỉnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Sắc số của một đồ thị là số màu nhiều nhất cần dùng để tô các cạnh của đồ thị sao cho hai cạnh kề nhau được tô bằng hai màu khác nhau.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Sắc số của một đồ thị là số màu ít nhất cần dùng để tô các đỉnh của đồ thị sao cho hai đỉnh kề nhau được tô bằng hai màu khác nhau.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 114 :</h2>
+<div class="de"><div class="dong">Nếu G là đồ thị phẳng có cạnh thì sắc số của G sẽ:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">lớn hơn 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">bằng 4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">bằng số đỉnh của đồ thị</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>nhỏ hơn hoặc bằng 4</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 115 :</h2>
+<div class="de"><div class="dong">Khẳng định nào đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và không có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Cây là một đơn đồ thị vô hướng, liên thông và không có chu trình sơ cấp</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Cây là một đơn đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 116 :</h2>
+<div class="de"><div class="dong">Nếu T là một cây có n đỉnh (n ≥ 2) thì T phải có ít nhất bao nhiêu đỉnh treo?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">4</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 117 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image29.png" width="226" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị với điều kiện cây khung phải chứa cạnh BG là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>30</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">25</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">22</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 118 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image30.png" width="245" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>17</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">23</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">15</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 119 :</h2>
+<div class="de"><div class="dong">Cho T là một cây có n đỉnh. Hãy chọn khẳng định SAI trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>T là một đồ thị liên thông và nếu hủy bất kỳ một cạnh nào của nó cũng không làm mất tính liên thông.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Giữa 2 đỉnh bất kỳ của T, luôn tồn tại một đường đi sơ cấp duy nhất nối 2 đỉnh này.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">T không có chu trình và nếu thêm một cạnh mới nối 2 đỉnh bất kỳ của T thì sẽ tạo ra một chu trình.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">T không có chu trình và có n - 1 cạnh.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 120 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào KHÔNG phải là cây?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image31.png" width="231" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>Đồ thị G3</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị G</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị G2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị G1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 121 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image32.png" width="230" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị nhưng không chứa cạnh CE là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">22</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>25</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">23</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 122 :</h2>
+<div class="de"><div class="dong">Cho T là một cây có n đỉnh. Hãy chọn khẳng định SAI trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">T không có chu trình và có n - 1 cạnh.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>T là một đồ thị liên thông và nếu hủy bất kỳ một cạnh nào của nó cũng không làm mất tính liên thông.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">T không có chu trình và nếu thêm một cạnh mới nối 2 đỉnh bất kỳ của T thì sẽ tạo ra một chu trình.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Giữa 2 đỉnh bất kỳ của T, luôn tồn tại một đường đi sơ cấp duy nhất nối 2 đỉnh này.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 123 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image33.png" width="250" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị với điều kiện cây khung phải chứa cạnh BG là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">25</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>30</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">22</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 124 :</h2>
+<div class="de"><div class="dong">Khẳng định nào đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>Cây là một đơn đồ thị vô hướng, liên thông và không có chu trình sơ cấp</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và không có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Cây là một đơn đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 125 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào KHÔNG phải là cây?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image31.png" width="231" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị G2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị G1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị G</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Đồ thị G3</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 126 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image32.png" width="230" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị nhưng không chứa cạnh CE là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">23</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>25</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">22</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 127 :</h2>
+<div class="de"><div class="dong">Nếu T là một cây có n đỉnh (n ≥ 2) thì T phải có ít nhất bao nhiêu đỉnh treo?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>2</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 128 :</h2>
+<div class="de"><div class="dong">Cho đồ thị vô hướng như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image30.png" width="245" alt="Hình minh họa"></div>
+<div class="dong">Trọng lượng cây khung nhỏ nhất của đồ thị là:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">21</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">23</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>17</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">15</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 129 :</h2>
+<div class="de"><div class="dong">Khẳng định nào đúng trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Cây là một đơn đồ thị vô hướng, liên thông và có chu trình sơ cấp</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Cây là một đơn đồ thị vô hướng, liên thông và không có chu trình sơ cấp</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Cây là một đa đồ thị vô hướng, liên thông và không có chu trình sơ cấp</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 130 :</h2>
+<div class="de"><div class="dong">Cho T là một cây có n đỉnh. Hãy chọn khẳng định SAI trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">T không có chu trình và có n - 1 cạnh.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">T không có chu trình và nếu thêm một cạnh mới nối 2 đỉnh bất kỳ của T thì sẽ tạo ra một chu trình.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Giữa 2 đỉnh bất kỳ của T, luôn tồn tại một đường đi sơ cấp duy nhất nối 2 đỉnh này.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>T là một đồ thị liên thông và nếu hủy bất kỳ một cạnh nào của nó cũng không làm mất tính liên thông.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 131 :</h2>
+<div class="de"><div class="dong">Cho T là một cây có n đỉnh. Hãy chọn khẳng định SAI trong các khẳng định sau đây:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>T là một đồ thị liên thông và nếu hủy bất kỳ một cạnh nào của nó cũng không làm mất tính liên thông.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">T không có chu trình và nếu thêm một cạnh mới nối 2 đỉnh bất kỳ của T thì sẽ tạo ra một chu trình.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Giữa 2 đỉnh bất kỳ của T, luôn tồn tại một đường đi sơ cấp duy nhất nối 2 đỉnh này.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">T không có chu trình và có n - 1 cạnh.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 132 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G như hình bên dưới.</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image34.png" width="164" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>3</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 133 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào còn được gọi là đồ thị nửa Euler?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image35.png" width="189" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị (1)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Đồ thị (2)</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị (3)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị (4)</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 134 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết đường đi ngắn nhất từ đỉnh A đến đỉnh Z là dãy đỉnh nào sau đây?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image36.png" width="205" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">A – B – Z</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>A – B – C – Z</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">A – D – Z</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">A – Z</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 135 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào còn được gọi là đồ thị Euler?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image37.png" width="183" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị (1)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>Đồ thị (3)</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Đồ thị (2)</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị (4)</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 136 :</h2>
+<div class="de"><div class="dong">Cho ma trận kề của đồ thị vô hướng như sau:</div>
+<div class="toan-khoi"><span class="mx sq"><table><tr><td>0</td><td>0</td><td>0</td><td>1</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr></table></span></div>
+<div class="dong">Hỏi đồ thị nào sau đây ứng với ma trận kề trên?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">(Đồ thị có 3 đỉnh A, B, C)<br><img class="hinh" src="media/ltdt/image38.png" width="129" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">(Đồ thị tam giác A, B, C)<br><img class="hinh" src="media/ltdt/image39.png" width="124" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">(Đồ thị hình chữ Z qua các đỉnh B, C, A, D)<br><img class="hinh" src="media/ltdt/image40.png" width="129" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>(Đồ thị gồm hai cạnh rời nhau A-D và B-C)</b><br><img class="hinh" src="media/ltdt/image41.png" width="119" alt="Hình minh họa"></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 137 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào KHÔNG phải là cây?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image42.png" width="214" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Đồ thị G2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Đồ thị G</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>Đồ thị G3</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">Đồ thị G1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 138 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả thực hiện thuật toán BFS(f)</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image43.png" width="170" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">f, d, e, a, b, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">f, d, e, b, a, c</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">f, b, c, d, a, e</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>f, b, c, d, e, a</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 139 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G như hình bên dưới.</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image44.png" width="107" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>3</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">5</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 140 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G như sau:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image45.png" width="161" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>4</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 141 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả của thuật toán duyệt theo chiều rộng BFS(1)?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image46.png" width="200" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">1, 3, 2, 6, 4, 7, 5, 8, 9, 10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1, 2, 3, 6, 4, 8, 5, 9, 7, 10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1, 2, 3, 4, 6, 7, 5, 8, 9, 10</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>1, 2, 3, 6, 4, 7, 5, 9, 8, 10</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 142 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G như sau:</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image47.png" width="212" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">2</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">6</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>4</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 143 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W =<span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết độ dài đường đi ngắn nhất từ đỉnh A đến đỉnh D</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">-1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">3</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">-4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>5</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 144 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả của thuật toán duyệt theo chiều sâu DFS(1)?</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image48.png" width="213" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>1, 2, 3, 4, 5, 10, 9, 6, 7, 8</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">1, 2, 6, 7, 8, 4, 5, 3, 10, 9</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">1, 2, 3, 7, 8, 4, 5, 6, 10, 9</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">1, 2, 3, 6, 8, 4, 5, 7, 10, 9</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 145 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào KHÔNG là đồ thị phẳng?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">K<sub>2,3</sub></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">K<sub>2,2</sub></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>K</b><b><sub>3,4</sub></b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">C<sub>5</sub></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 146 :</h2>
+<div class="de"><div class="dong">Đường đi Euler là đường đi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 147 :</h2>
+<div class="de"><div class="dong">Trong các đồ thị sau đây, đồ thị nào là đồ thị phẳng?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">K<sub>5</sub></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">K<sub>2,3</sub></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>K</b><b><sub>2,2</sub></b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">K<sub>3,4</sub></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 148 :</h2>
+<div class="de"><div class="dong">Cho đồ thị G có ma trận trọng số như sau:</div>
+<div class="hinh-wrap"> <img class="hinh" src="media/ltdt/image49.png" width="220" alt="Hình minh họa"></div>
+<div class="dong">Hãy cho biết sắc số của G là bao nhiêu?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">4</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>3</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">6</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 149 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W =<span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết đường đi ngắn nhất từ đỉnh A đến đỉnh D là dãy đỉnh nào sau đây?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">A – C – D</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">A – B – D</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">A – C – B – D</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>A – B – C – D</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 150 :</h2>
+<div class="de"><div class="dong">Đường đi Hamilton là đường đi:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc lẻ của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">đi qua tất cả các đỉnh bậc chẵn của đồ thị.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">đi qua tất cả các cạnh của đồ thị, mỗi cạnh đúng một lần.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>đi qua tất cả các đỉnh của đồ thị, mỗi đỉnh đúng một lần.</b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 151 :</h2>
+<div class="de"><div class="dong">Cho đồ thị như hình vẽ. Hãy cho biết kết quả thực hiện thuật toán BFS(a)</div>
+<div class="hinh-wrap"><img class="hinh" src="media/ltdt/image50.png" width="158" alt="Hình minh họa"></div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>a, d, e, b, f, c</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">a, e, c, f, b, d</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">a, e, d, f, c, b</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">a, d, b, f, c, e</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 152 :</h2>
+<div class="de"><div class="dong">Hai đỉnh bất kì u, v ∈ V của đồ thị G = (V, E) được gọi là kề nhau nếu:</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan"><b>a.</b></span></span><div class="noidung"><b>u, v là một cạnh (hoặc cung) của đồ thị.</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">u, v cùng có bậc chẵn.</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">u bậc chẵn, v bậc lẻ (hoặc ngược lại).</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">u, v cùng có bậc lẻ.</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 153 :</h2>
+<div class="de"><div class="dong">Giả sử đơn đồ thị G có 15 cạnh và đồ thị bù Ḡ của G có 13 cạnh. Hỏi đồ thị G có bao nhiêu đỉnh?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">15</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>b.</b></span></span><div class="noidung"><b>8</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">13</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">28</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 154 :</h2>
+<div class="de"><div class="dong">Cho ma trận trọng số W của đồ thị có hướng G (gồm bốn đỉnh theo thứ tự dòng và cột của ma trận lần lượt là A, B, C, D) như sau:</div>
+<div class="dong">W =<span class="mx sq"><table><tr><td>0</td><td>2</td><td>2</td><td>6</td></tr><tr><td>0</td><td>0</td><td>−2</td><td>0</td></tr><tr><td>3</td><td>5</td><td>0</td><td>5</td></tr><tr><td>−4</td><td>−1</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hãy cho biết độ dài đường đi ngắn nhất từ đỉnh D đến đỉnh C</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">5</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">-1</div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><b>-4</b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung">3</div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 155 :</h2>
+<div class="de"><div class="dong">Giả sử đồ thị <b>G</b><b><sub>1</sub></b> và <b>G</b><b><sub>2</sub></b> là hai đồ thị đẳng cấu với nhau. Hãy chọn phát biểu đúng</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung">Số đỉnh của <b>G</b><b><sub>2</sub></b> bằng số cạnh của <b>G</b><b><sub>1</sub></b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung">Số đỉnh của <b>G</b><b><sub>1</sub></b> lớn hơn số đỉnh của <b>G</b><b><sub>2</sub></b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">c.</span></span><div class="noidung">Số đỉnh của <b>G</b><b><sub>2</sub></b> lớn hơn số đỉnh của <b>G</b><b><sub>1</sub></b></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>d.</b></span></span><div class="noidung"><b>Số đỉnh của G</b><b><sub>1</sub></b><b> bằng số đỉnh của G</b><b><sub>2</sub></b></div></div></div>
+</section>
+<section class="cau">
+<h2 class="tieude">Câu 156 :</h2>
+<div class="de"><div class="dong">Cho ma trận kề của đồ thị có hướng như sau:</div>
+<div class="toan-khoi"><span class="mx sq"><table><tr><td>0</td><td>1</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr><tr><td>1</td><td>0</td><td>0</td><td>0</td></tr><tr><td>0</td><td>0</td><td>1</td><td>0</td></tr></table></span></div>
+<div class="dong">Hỏi đồ thị nào sau đây ứng với ma trận kề trên?</div></div>
+<div class="dapans"><div class="dapan"><span class="nhan-w"><span class="nhan">a.</span></span><div class="noidung"><img class="hinh" src="media/ltdt/image51.png" width="94" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">b.</span></span><div class="noidung"><img class="hinh" src="media/ltdt/image52.png" width="99" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan"><b>c.</b></span></span><div class="noidung"><img class="hinh" src="media/ltdt/image53.png" width="94" alt="Hình minh họa"></div></div>
+<div class="dapan"><span class="nhan-w"><span class="nhan">d.</span></span><div class="noidung"><img class="hinh" src="media/ltdt/image54.png" width="98" alt="Hình minh họa"></div></div></div>
+</section>
+</main>
+</body>
+</html>
