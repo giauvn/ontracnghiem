@@ -1,5 +1,5 @@
 ## Các câu hỏi Lý thuyết đồ thị
-##### [Xem tổng hợp](https://giauvn.github.io/ontracnghiem/Ly_thuyet_do_thi_LT_full.html)
+##### [Xem tổng hợp](https://giauvn.github.io/ontracnghiem/trac_nghiem_ly_thuyet_do_thi.html)
 ## Các câu hỏi Cơ sở dữ liệu SQL
 ##### [Xem tổng hợp](https://giauvn.github.io/ontracnghiem/csdl.html)
 ## Các câu hỏi Xác suất thống kê
