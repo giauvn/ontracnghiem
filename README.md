@@ -5,12 +5,14 @@
 ## Các câu hỏi Xác suất thống kê
 ##### [Xem tổng hợp](https://giauvn.github.io/ontracnghiem/Trac_nghiem_XSTK_Full.html)
 ## Các câu hỏi luyện tập Xác suất thống kê
-##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de1.html)
-##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de2.html)
-##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de3.html)
-##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de4.html)
-##### [Luyện tập đề 5 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de5.html)
-##### [Luyện tập đề 6 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Xác_suất_thống_kê_de6.html)
+##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de1.html)
+##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de2.html)
+##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de3.html)
+##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de4.html)
+##### [Luyện tập đề 5 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de5.html)
+##### [Luyện tập đề 6 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de6.html)
+##### [Luyện tập đề 7 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de7.html)
+##### [Luyện tập đề 8 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de8.html)
 ## Các câu hỏi luyện tập Lý thuyết đồ thị
 ##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de1.html)
 ##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de2.html)
