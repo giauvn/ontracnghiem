@@ -21,7 +21,9 @@
 ##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de5.html)
 ##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de6.html)
 ## Các câu hỏi luyện tập Cơ sở dữ liệu
-##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de1.html)
-##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de2.html)
-##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de3.html)
-##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de4.html)
+##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de1.html)
+##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de2.html)
+##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de3.html)
+##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de4.html)
+##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de5.html)
+##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/csdl/CSDL_SQL_de6.html)
