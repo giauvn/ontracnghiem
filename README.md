@@ -14,10 +14,12 @@
 ##### [Luyện tập đề 7 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de7.html)
 ##### [Luyện tập đề 8 ](https://giauvn.github.io/ontracnghiem/xstk/XSTK_de8.html)
 ## Các câu hỏi luyện tập Lý thuyết đồ thị
-##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de1.html)
-##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de2.html)
-##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de3.html)
-##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Lý_thuyết_đồ_thị_de4.html)
+##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de1.html)
+##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de2.html)
+##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de3.html)
+##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de4.html)
+##### [Luyện tập đề 3 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de5.html)
+##### [Luyện tập đề 4 ](https://giauvn.github.io/ontracnghiem/ltdt/Ly_thuyet_do_thi_de6.html)
 ## Các câu hỏi luyện tập Cơ sở dữ liệu
 ##### [Luyện tập đề 1 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de1.html)
 ##### [Luyện tập đề 2 ](https://giauvn.github.io/ontracnghiem/Trắc_nghiệm_Cơ_sở_dữ_liệu_&_SQL_de2.html)
