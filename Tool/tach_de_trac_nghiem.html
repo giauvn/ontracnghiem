@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tách đề trắc nghiệm</title>
+<style>body{max-width:640px;margin:auto;padding:24px;font:17px/1.6 system-ui,sans-serif}#list a{display:block;margin:8px 0;padding:10px 14px;border:2px solid #1f3a5f;border-radius:8px}input[type=number]{width:100%;max-width:260px;padding:8px;font-size:16px}</style></head><body>
+<h2>Tách đề trắc nghiệm</h2><p>Nhập yêu cầu, chọn file HTML, rồi bấm vào từng liên kết để tải đề về. Có thể để trống một trong hai ô số. Khi có số câu nhiều nhất: phần dư cuối dưới 50% được gộp vào đề trước, từ 50% trở lên thành đề riêng.</p>
+<p><label>Số đề muốn tách<br><input type="number" id="num" min="1" placeholder="Ví dụ: 6"></label></p>
+<p><label>Số câu nhiều nhất trong mỗi đề<br><input type="number" id="max" min="1" placeholder="Ví dụ: 45"></label></p>
+<p><label>Tệp HTML câu hỏi<br><input type="file" id="f" accept=".html,.htm,.txt"></label></p>
+<p id="info" role="status"></p><div id="list"></div>
+<script>
+var T="<!DOCTYPE html>\n<html lang=\"vi\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>__TITLE__<\/title>\n<style>__CSS__\nbody{padding-bottom:110px}\nheader{background:#1f3a5f;color:#fff;text-align:center;padding:10px;font:15px system-ui,sans-serif}\n#wrong{color:#ffc9c9;font-weight:600}\n.q{display:none}.q.on{display:block}\nmain>.q.miss{border:3px solid #c62828;border-radius:10px;padding:12px}\n.opt{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-top:10px;padding:10px 14px;border:2px solid #cbd5e3;border-radius:8px;background:#fff;color:inherit;font:inherit;cursor:pointer}\n.opt>div{flex:1;min-width:0;overflow-x:auto}\n.opt p{margin:0!important}\n.opt:focus-visible{outline:3px solid #e69500}\n.opt.sel{border-color:#1f3a5f;background:#e3edfb}\n.opt.bad{border-color:#c62828;background:#fdecec}\n.opt.ok{border-color:#2e7d32;background:#e8f5e9}\nnav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #cbd5e3;padding:8px 12px;text-align:center;font:15px system-ui,sans-serif}\n#msg{min-height:1.6em;margin-bottom:4px;color:#c62828;font-weight:600}\nnav button,#done button{padding:9px 22px;margin:0 6px;border:0;border-radius:6px;background:#1f3a5f;color:#fff;font-size:16px;cursor:pointer}\nnav button:disabled{opacity:.4}\n#done{display:none;text-align:center}\n<\/style><\/head><body>\n<header>__TITLE__<div><span id=\"pos\"><\/span><span id=\"wrong\"><\/span><\/div><\/header>\n<main>__BODY__<section id=\"done\" class=\"q\"><h2>Hoàn thành!<\/h2><p id=\"score\"><\/p><button id=\"again\">Làm lại từ đầu<\/button><\/section><\/main>\n<nav><div id=\"msg\" role=\"alert\"><\/div><button id=\"back\">◀ Back<\/button><button id=\"next\">Next ▶<\/button><\/nav>\n<script>\nvar qs=[].slice.call(document.querySelectorAll('main>.q[data-n]')),done=document.getElementById('done'),i=0,sel=[],wrong=[];\nfunction $(x){return document.getElementById(x)}\nfunction note(){\n  var list=[];qs.forEach(function(q,k){if(wrong[k])list.push('Câu '+(k+1))});\n  $('wrong').textContent=list.length?(i<qs.length?', sai ':'Sai ')+list.join(', '):'';\n}\nfunction show(){\n  qs.forEach(function(q,k){q.classList.toggle('on',k===i)});\n  var end=i===qs.length;done.classList.toggle('on',end);done.style.display=end?'block':'none';\n  $('pos').textContent=end?'':'Câu '+(i+1)+'/'+qs.length;\n  note();\n  $('back').disabled=i===0;$('next').disabled=end;$('next').textContent=i===qs.length-1?'Nộp bài':'Next ▶';\n  $('msg').textContent='';\n  if(end)$('score').textContent='Đúng ngay lần đầu: '+(qs.length-wrong.filter(Boolean).length)+'/'+qs.length+' câu.';\n  window.scrollTo(0,0);\n}\nqs.forEach(function(q,k){\n  q.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){\n    if(q.querySelector('.opt.ok'))return;\n    q.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel')});\n    b.classList.add('sel');sel[k]=b;$('msg').textContent='';\n  }});\n});\n$('next').onclick=function(){\n  var b=sel[i];\n  if(!b){$('msg').textContent='Bạn chưa chọn đáp án.';return}\n  if(!b.hasAttribute('data-ok')){wrong[i]=true;qs[i].classList.add('miss');note();b.classList.add('bad');$('msg').textContent='Chưa đúng, hãy chọn lại đáp án khác.';return}\n  b.classList.add('ok');i++;show();\n};\n$('back').onclick=function(){if(i>0){i--;show()}};\n$('again').onclick=function(){i=0;sel=[];wrong=[];document.querySelectorAll('.opt').forEach(function(o){o.classList.remove('sel','bad','ok')});qs.forEach(function(q){q.classList.remove('miss')});show()};\nshow();\n<\/script><\/body><\/html>\n";
+var data=null;
+function $(x){return document.getElementById(x)}
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function bal(h){var x=document.createElement('template');x.innerHTML=h;return x.innerHTML}
+/* Làm sạch nội dung một đáp án nhưng giữ nguyên xuống dòng, bảng, hình */
+function clean(h){
+ var x=document.createElement('template');x.innerHTML=h;var c=x.content;
+ c.querySelectorAll('.tab').forEach(function(e){e.remove()});
+ c.querySelectorAll('b').forEach(function(b){b.replaceWith(...b.childNodes)});
+ [...c.querySelectorAll('p,div,span,li')].reverse().forEach(function(e){
+  if(!e.textContent.trim()&&!e.querySelector('img,table,br'))e.remove();
+ });
+ return x.innerHTML.replace(/^(\s|&nbsp;|<br>)+|(\s|&nbsp;|<br>)+$/g,'');
+}
+/* Bảng chứa cả 4 đáp án (ô đầu là a., b., …): tách thành mỗi đáp án một bảng */
+function splitOptionTables(d){
+ d.querySelectorAll('table').forEach(function(tb){
+  var groups=[];
+  [...tb.rows].forEach(function(r){
+   var c=r.cells[0];
+   if(c&&/^\s*[a-f][.)]\s*$/i.test(c.textContent))groups.push({mark:c,rows:[r]});
+   else if(groups.length&&r.textContent.trim())groups[groups.length-1].rows.push(r);
+  });
+  if(groups.length<2)return;
+  var frag=d.createDocumentFragment();
+  groups.forEach(function(g){
+   var p=d.createElement('p'),label=g.mark.textContent.trim();
+   p.innerHTML=g.mark.querySelector('b,strong')?'<b>'+label+'</b>':label;
+   g.mark.remove();
+   var wrap=d.createElement('div'),t=d.createElement('table'),body=t.createTBody();
+   wrap.className='tw';g.rows.forEach(function(r){body.appendChild(r)});
+   wrap.appendChild(t);frag.append(p,wrap);
+  });
+  (tb.parentElement.classList.contains('tw')?tb.parentElement:tb).replaceWith(frag);
+ });
+}
+function read(text,name){
+ var d=new DOMParser().parseFromString(text,'text/html');
+ d.querySelectorAll('script').forEach(function(e){e.remove()});
+ d.querySelectorAll('strong').forEach(function(e){var b=d.createElement('b');b.innerHTML=e.innerHTML;e.replaceWith(b)});
+ splitOptionTables(d);
+ var h=d.querySelector('title,h1,h2');
+ var file=name.replace(/\.[^.]+$/,'')||'de';
+ var title=(h&&h.textContent.trim())||file;
+ var css=[...d.querySelectorAll('style')].map(function(e){return e.textContent}).join('\n');
+ var groups=[...d.querySelectorAll('section.q')].map(function(e){return e.innerHTML});
+ if(groups.length)css=css.split('mark{')[0];
+ else{
+  var cur=-1,start=/^\s*Câu\s*(hỏi\s*)?\d+/i;
+  (function walk(el){[...el.children].forEach(function(c){
+   var t=c.textContent;
+   if(/^(DIV|SECTION|MAIN|ARTICLE|BODY|OL|UL)$/.test(c.tagName)&&c.querySelector('p,div,li')&&(t.match(/Câu\s*(hỏi\s*)?\d+/gi)||[]).length>1){walk(c);return}
+   if(start.test(t))cur=groups.push('')-1;
+   if(cur>-1)groups[cur]+=c.outerHTML;
+  })})(d.body);
+ }
+ var qs=[],bad=[];
+ groups.forEach(function(h,i){
+  var found=[...h.matchAll(/(?:<br>|<(?:p|div|li)\b[^>]*>)((?:<\/?(?:b|span|i)\b[^>]*>|<br>|\s|&nbsp;)*)([a-fA-F])[.)](?=\s|<|&nbsp;)/g)];
+  /* Nội dung đáp án chỉ là một chữ cái (vd: "a. C."): không coi đó là nhãn đáp án mới */
+  var ms=[];
+  found.forEach(function(m){
+   var p=ms[ms.length-1];
+   if(p&&!h.slice(p.index+p[0].length,m.index).replace(/<\/?(?:b|span|i|div|p)\b[^>]*>|<br>|&nbsp;|\s/g,''))return;
+   ms.push(m);
+  });
+  var letters=ms.map(function(m){return m[2].toLowerCase()}).join('');
+  /* Cách 1: chữ cái a., b., … được in đậm */
+  var ok=ms.map(function(m){return /<b>(?:<\/?(?:span|i)\b[^>]*>|\s|&nbsp;)*$/.test(m[1])});
+  /* Cách 2 (khi không chữ cái nào đậm): nội dung ngay sau chữ cái được in đậm */
+  if(!ok.some(Boolean))ok=ms.map(function(m){return /^(?:<\/?(?:span|i|sub|sup)\b[^>]*>|<br>|\s|&nbsp;)*<b>/.test(h.slice(m.index+m[0].length))});
+  if(ms.length<2||letters!=='abcdef'.slice(0,ms.length)||ok.filter(Boolean).length!==1){bad.push(i+1);return}
+  var stem=bal(h.slice(0,ms[0].index)).replace(/(<br>|\s)+(?=(<\/p>)?$)/,'');
+  var opts=ms.map(function(m,k){
+   var v=h.slice(m.index+m[0].length,k<ms.length-1?ms[k+1].index:h.length);
+   return '<button type="button" class="opt"'+(ok[k]?' data-ok':'')+'><span>'+m[2]+'.</span><div>'+clean(v)+'</div></button>'}).join('');
+  qs.push('<section class="q" data-n="'+(i+1)+'">'+stem+opts+'</section>');
+ });
+ return {title:title,file:file,css:css,qs:qs,bad:bad};
+}
+function sizesFor(total,n,m){
+ var sizes=[],i;
+ if(m>0){
+  for(i=total;i>0;i-=m)sizes.push(Math.min(m,i));
+  var last=sizes[sizes.length-1];
+  if(sizes.length>1&&last<m/2){sizes.pop();sizes[sizes.length-1]+=last}
+ }else{var c=Math.min(n,total);for(i=0;i<c;i++)sizes.push(Math.floor(total/c)+(i<total%c?1:0))}
+ return sizes;
+}
+function split(){
+ var list=$('list'),info=$('info');
+ list.querySelectorAll('a').forEach(function(a){URL.revokeObjectURL(a.href)});list.innerHTML='';info.textContent='';
+ if(!data)return;
+ var total=data.qs.length,n=Math.floor(+$('num').value)||0,m=Math.floor(+$('max').value)||0;
+ if(!total){info.textContent='Không đọc được câu hỏi nào. Mỗi câu cần bắt đầu bằng "Câu 1", đáp án a., b., … xuống dòng và đáp án đúng in đậm.';return}
+ if(n<1&&m<1){info.textContent='Đã đọc '+total+' câu. Hãy nhập số đề hoặc số câu nhiều nhất.';return}
+ var sizes=sizesFor(total,n,m);
+ var from=0;
+ sizes.forEach(function(size,i){
+  var part=data.qs.slice(from,from+size),title=esc(data.title+' - Đề '+(i+1)+' (câu '+(from+1)+'–'+(from+size)+')');
+  from+=size;
+  var page=T.split('__TITLE__').join(title).replace('__CSS__',function(){return data.css}).replace('__BODY__',function(){return part.join('')});
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([page],{type:'text/html'}));a.download=data.file+'_de'+(i+1)+'.html';a.textContent=''+a.download;list.appendChild(a);
+ });
+ var msg='Đã tách '+total+' câu thành '+sizes.length+' đề ('+sizes.join(', ')+' câu).';
+ if(n>0&&sizes.length!==n)msg+=' Số đề khác '+n+(m>0?' vì tách theo số câu nhiều nhất.':' vì không đủ câu.');
+ if(data.bad.length)msg+=' Bỏ qua câu ở vị trí (cần xem lại): '+data.bad.join(', ')+'.';
+ info.textContent=msg;
+}
+$('f').onchange=async function(){data=null;var f=this.files[0];if(f)data=read(await f.text(),f.name);split()};
+$('num').oninput=$('max').oninput=split;
+</script></body></html>
